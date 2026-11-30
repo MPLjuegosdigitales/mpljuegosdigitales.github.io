@@ -901,3 +901,41 @@ body.con-pedido { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
 @media (hover: hover) and (pointer: fine) { .resenas-flecha { display: grid; } }
 @media (min-width: 600px) { .resena { flex-basis: 320px; } }
 
+
+/* ---------- Guías de instalación (instalar.html, js/instalar.js): se manda por WhatsApp después de la venta ---------- */
+.instalar { max-width: 760px; padding-top: 20px; }
+.instalar-pestanas.consolas { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+.instalar-pestanas button { font-size: 17px; }
+.guia { margin-top: 16px; }
+/* "Importante": la segunda excepción al amarillo de ofertas (pedido de Mateo, Parte S), solo para este recuadro */
+.importante {
+  padding: 16px 16px 14px; border-radius: var(--radio);
+  background: var(--oferta); color: var(--oferta-texto);
+}
+.importante h2 { margin: 0; font: 800 24px/1 var(--cartel); text-transform: uppercase; letter-spacing: .01em; }
+.importante ul { margin: 10px 0 0; padding-left: 20px; }
+.importante li { margin-top: 8px; font-size: 15px; line-height: 1.45; }
+.importante li::marker { color: var(--oferta-texto); }
+.guia-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px;
+  border-radius: var(--radio); background: var(--violeta-oscuro); object-fit: contain;
+}
+.guia-titulo { margin: 22px 0 0; font: 800 26px/1 var(--cartel); text-transform: uppercase; color: var(--texto); }
+.guia-pasos { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.guia-pasos li {
+  position: relative; counter-increment: paso; margin-top: 10px; padding: 12px 14px 12px 54px;
+  border-radius: var(--radio); background: var(--superficie); font-size: 15px; line-height: 1.45;
+}
+.guia-pasos li::before {
+  content: counter(paso); position: absolute; left: 12px; top: 10px;
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
+  background: var(--lila); color: var(--violeta-oscuro); font: 800 18px/1 var(--cartel);
+}
+.guia-pasos strong, .importante strong { font-weight: 800; }
+.trabado {
+  margin-top: 28px; padding: 20px 16px; border-radius: var(--radio);
+  background: var(--franja); text-align: center;
+}
+.trabado p { margin: 0 auto; max-width: 46ch; font-size: 16px; line-height: 1.5; }
+.trabado-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.trabado-botones .boton-consultar { text-decoration: none; }

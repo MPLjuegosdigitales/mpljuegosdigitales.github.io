@@ -5,10 +5,8 @@
   'use strict';
 
   var POR_TANDA = 24;
-  var CONTACTOS = {
-    mateo: { nombre: 'Mateo', numero: '5493482664743' },
-    luca: { nombre: 'Luca', numero: '5493482209654' }
-  };
+  // Menú de WhatsApp de Mateo y Luca: js/contacto.js (los números están solo ahí).
+  var CONTACTOS = window.MPLContacto.CONTACTOS, abrirHoja = window.MPLContacto.abrir;
   var ICONO_WA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
 
   var ICONO_FLECHA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.3 5.3 7.9 6.7l5.3 5.3-5.3 5.3 1.4 1.4 6.7-6.7z"/></svg>';
@@ -18,7 +16,6 @@
   var sinResultados = $('sin-resultados'), errorCaja = $('error');
   var busqueda = $('busqueda'), limpiar = document.querySelector('.limpiar'), orden = $('orden');
   var botonesConsola = document.querySelectorAll('[data-consola]');
-  var hoja = $('hoja');
 
   var todos = [], juegos = [], buscador = null, lista = [], mostrados = 0, sinonimos = {}, sagas = {}, generos = {};
   // consola: 'populares' (al abrir), '' (todos), 'PS5', 'PS4' o 'PS3'. orden: 'auto' depende de lo que se mira
@@ -538,19 +535,7 @@
     return (j._o ? 'Precio en oferta: ' : 'Precio: ') + pesos(j._precio) + '.';
   }
 
-  // El mensaje llega con el saludo a quien se eligió: "¡Hola Mateo! ..." o "¡Hola Luca! ...".
-  var alElegirContacto = null;
-  function abrirHoja(mensaje, detalle, alElegir) {
-    soltarEleccion();
-    alElegirContacto = alElegir || null;
-    $('hoja-juego').textContent = detalle;
-    Object.keys(CONTACTOS).forEach(function (clave) {
-      var texto = '¡Hola ' + CONTACTOS[clave].nombre + '! ' + mensaje;
-      $('contacto-' + clave).href = 'https://wa.me/' + CONTACTOS[clave].numero + '?text=' + encodeURIComponent(texto);
-    });
-    if (typeof hoja.showModal === 'function') hoja.showModal();
-    else hoja.setAttribute('open', '');
-  }
+  // abrirHoja (js/contacto.js): el mensaje llega con el saludo a quien se eligió ("¡Hola Mateo! ...").
 
   function pedir(j) {
     abrirHoja(mensajeJuego(j), j.nombre + ' · ' + j.consola + ' · ' + pesos(j._precio) +
@@ -920,44 +905,7 @@
     });
   });
 
-  // Tocar fuera de la hoja la cierra. Al elegir un contacto se ilumina su figura y ~400 ms después se abre
-  // WhatsApp (con "reducir movimiento", al instante). Si el navegador bloquea la pestaña nueva, va en la misma.
-  var figuras = $('figuras');
   var reducirMovimiento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-
-  function soltarEleccion() {
-    figuras.classList.remove('eligiendo');
-    figuras.querySelectorAll('.elegido').forEach(function (f) { f.classList.remove('elegido'); });
-    delete hoja.dataset.eligiendo;
-  }
-
-  hoja.addEventListener('click', function (e) {
-    if (e.target === hoja) return hoja.close();
-    var contacto = e.target.closest('.contacto');
-    if (!contacto) return;
-    e.preventDefault();
-    if (hoja.dataset.eligiendo) return;
-    hoja.dataset.eligiendo = '1';
-    var destino = contacto.href;
-    var irAWhatsApp = function () {
-      var ventana = window.open(destino, '_blank');
-      if (ventana) ventana.opener = null; else location.href = destino;
-      if (alElegirContacto) alElegirContacto();
-      hoja.close();
-    };
-    if (reducirMovimiento.matches) return irAWhatsApp();
-    figuras.classList.add('eligiendo');
-    $('figura-' + contacto.dataset.contacto).classList.add('elegido');
-    setTimeout(irAWhatsApp, 400);
-  });
-  hoja.addEventListener('close', soltarEleccion);
-
-  // Las figuras se bajan después de que cargó la página, así aparecen al instante al abrir el menú.
-  function precargarFiguras() {
-    figuras.querySelectorAll('img[data-src]').forEach(function (img) { img.src = img.dataset.src; });
-  }
-  if (document.readyState === 'complete') precargarFiguras();
-  else window.addEventListener('load', precargarFiguras);
 
   // ---------- Pedido de varios juegos ----------
   // Qué se guarda, cómo queda el mensaje y qué se avisa: js/pedido.js. Acá, lo que se ve: el botón "Agregar al
