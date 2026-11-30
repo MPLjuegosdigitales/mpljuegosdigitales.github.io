@@ -58,7 +58,8 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Paleta: #E5AFFB (lila claro), #975AB7 (violeta), #4F1964 (violeta oscuro). Ningún otro color salvo
   neutros para texto cuando haga falta contraste.
 - Única excepción: el acento de ofertas `--oferta` (en css/tienda.css), solo para la etiqueta de la promoción,
-  el botón de la sección y su aviso. No usarlo para nada más.
+  el botón de la sección y su aviso, y para el recuadro "Importante, leelo antes de empezar" de /instalar (pedido de
+  Mateo, Parte S). No usarlo para nada más.
 - Logo `LOGO_MPL_sin_fondo.png`: nunca modificarlo, recortarlo ni cambiarle colores.
 - Ícono de la web (el que muestran Google y la pestaña): `favicon.ico` en la raíz (16, 32 y 48 px),
   `img/favicon-192.png` y `img/apple-touch-icon.png` (180 px), sobre #2A0E36, el fondo de `img/vista-previa.png`.
@@ -131,3 +132,13 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   en los filtros (si no, PS5). Una consola sin todos sus precios no aparece en el selector; sin ninguna, no hay
   sección. Mensaje (con el saludo de siempre): "¡Hola Mateo! Quiero PS Plus Extra por 12 meses para PS5. Efectivo
   o transferencia: $147.999." El ahorro de 3 y 12 meses se calcula con el precio mensual de la misma consola.
+- Guías de instalación (`instalar.html`, `js/instalar.js`, archivos en `guias/`): página /instalar que se manda por
+  WhatsApp después de la venta ("mpljuegosdigitales.com/instalar#ps5" o "#ps4"; sin #, PS5). **No va en el menú ni en
+  la portada, lleva `noindex` y no está en el sitemap.** Pestañas PS5 / PS4; en cada una, el recuadro "Importante"
+  (amarillo), el video (`preload="none"`: no se baja hasta tocar play) y los pasos numerados; al final, "¿Te
+  trabaste?" con WhatsApp (el menú de Mateo y Luca) e Instagram; su horario sale de config.json de mpl-precios
+  (`horarios_atencion`, llega en catalog.json), como el del pie, nunca fijo. **Los textos son los aprobados de
+  `Desktop\MPL\guias\guias.md`, palabra por palabra (salvo el horario), y los videos y portadas van tal cual** (sin recomprimir ni
+  recortar): no cambiarlos sin que los aprueben los socios. Videos de menos de 50 MB cada uno. El bot no toca
+  `instalar.html` ni `guias/`.
+- Menú de WhatsApp de Mateo y Luca: `js/contacto.js` (los números están solo ahí); lo usan la tienda y /instalar.
