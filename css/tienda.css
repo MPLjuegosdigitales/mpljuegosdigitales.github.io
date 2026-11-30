@@ -844,3 +844,60 @@ body.con-pedido { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
   border: 0; border-radius: 10px; background: none; color: var(--lila);
   font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
 }
+
+/* ---------- Reseñas de Google (js/resenas.js): al final de la portada, arriba del pie; tarjetas que se deslizan ---------- */
+.resenas { max-width: 1240px; margin: 0 auto; padding: 8px 0 32px; }
+.resenas > .titulo, .resenas-resumen, .resenas-botones { margin-left: var(--margen); margin-right: var(--margen); }
+.resenas-resumen { margin-top: 6px; margin-bottom: 0; font-size: 15px; font-weight: 700; color: var(--texto); }
+.resenas-resumen span { color: var(--lila); }
+.resenas-carrusel { position: relative; }
+.resenas-pista {
+  display: flex; gap: 12px; margin: 12px 0 0; padding: 0 var(--margen) 4px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--margen);
+  scrollbar-width: none; align-items: flex-start;
+}
+.resenas-pista::-webkit-scrollbar { display: none; }
+.resenas-pista:focus-visible { outline: 2px solid var(--lila); outline-offset: -2px; }
+/* Asoma la tarjeta siguiente: así se entiende que se desliza */
+.resena {
+  flex: 0 0 84%; max-width: 340px; scroll-snap-align: start;
+  display: flex; flex-direction: column; padding: 14px 16px 12px;
+  border-radius: var(--radio); background: var(--superficie);
+}
+.resena-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.estrellas { display: inline-flex; gap: 2px; font-size: 19px; line-height: 1; color: var(--lila); }
+.estrellas .vacia { color: rgba(229, 175, 251, .28); }
+.icono-google { width: 18px; height: 18px; flex: 0 0 auto; fill: var(--texto-suave); }
+.resena-texto {
+  margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--texto); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.resena.abierta .resena-texto { display: block; -webkit-line-clamp: none; overflow: visible; }
+.resena-mas {
+  align-self: flex-start; min-height: var(--toque); margin: 0 0 -6px; padding: 0;
+  border: 0; background: none; color: var(--lila); font-weight: 700; font-size: 15px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.resena-firma { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin: 10px 0 0; font-size: 14px; }
+.resena-firma strong { color: var(--texto); overflow-wrap: anywhere; }
+.resena-firma span { color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.resenas-botones { margin-top: 14px; max-width: 320px; }
+.boton-resenas {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px;
+  border: 2px solid var(--lila); border-radius: 10px; color: var(--texto);
+  font-weight: 700; font-size: 15px; text-decoration: none; text-align: center;
+}
+.boton-resenas:active { background: var(--violeta-oscuro); }
+.resenas-flecha {
+  display: none; position: absolute; top: 50%; transform: translateY(-50%);
+  width: var(--toque); height: var(--toque); place-items: center; border: 0; border-radius: 999px;
+  background: rgba(42, 14, 54, .9); box-shadow: 0 0 0 2px var(--violeta);
+}
+.resenas-flecha svg { width: 22px; height: 22px; fill: var(--lila); }
+.resenas-flecha.anterior { left: 6px; }
+.resenas-flecha.anterior svg { transform: rotate(180deg); }
+.resenas-flecha.siguiente { right: 6px; }
+.resenas-flecha:disabled { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .resenas-flecha { display: grid; } }
+@media (min-width: 600px) { .resena { flex-basis: 320px; } }
+

@@ -23,9 +23,10 @@
   function visible(el) { return !!el && !el.hidden; }
 
   boton.addEventListener('click', function () {
-    // Solo las secciones que hoy existen: sin precios de PS Plus o sin preguntas, no se ofrecen.
+    // Solo las secciones que hoy existen: sin precios de PS Plus, sin preguntas o sin reseñas, no se ofrecen.
     menu.querySelector('[data-ir="psplus"]').hidden = !visible(document.querySelector('[data-consola="psplus"]'));
     menu.querySelector('[data-ir="preguntas"]').hidden = !visible(document.getElementById('preguntas'));
+    menu.querySelector('[data-ir="resenas"]').hidden = !visible(document.getElementById('resenas'));
     if (typeof menu.showModal === 'function') menu.showModal(); else menu.setAttribute('open', '');
   });
 
@@ -39,6 +40,7 @@
     cerrar();
     if (ir === 'pedido') document.dispatchEvent(new CustomEvent('mpl:pedido'));      // la lista la abre js/tienda.js
     else if (ir === 'psplus') document.querySelector('[data-consola="psplus"]').click();
+    else if (ir === 'resenas') document.getElementById('resenas').scrollIntoView({ block: 'start' });
     else if (ir === 'preguntas') document.getElementById('preguntas').scrollIntoView({ block: 'start' });
     else if (ir === 'pie') document.querySelector('.pie').scrollIntoView({ block: 'start' });
     else if (ir === 'consultar') document.querySelector('.encabezado [data-consultar]').click();

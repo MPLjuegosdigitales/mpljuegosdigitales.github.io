@@ -133,6 +133,23 @@
     <div class="preguntas-lista" id="preguntas-lista"></div>
   </section>
 
+  <!-- Reseñas de Google: al final de la portada, justo arriba del pie. Las arma js/resenas.js con resenas.json (las
+       cargan los socios a mano; el bot no lo toca). Todas las del archivo, de la más nueva a la más vieja. Sin
+       ninguna, no se ve nada de reseñas. -->
+  <section class="resenas" id="resenas" aria-labelledby="resenas-titulo" hidden>
+    <h2 class="titulo" id="resenas-titulo">Lo que dicen nuestros clientes</h2>
+    <p class="resenas-resumen" id="resenas-resumen"></p>
+    <div class="resenas-carrusel">
+      <ul class="resenas-pista" id="resenas-pista" tabindex="0" aria-label="Reseñas de clientes en Google"></ul>
+      <button class="resenas-flecha anterior" type="button" aria-label="Reseñas anteriores"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
+      <button class="resenas-flecha siguiente" type="button" aria-label="Más reseñas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
+    </div>
+    <!-- El link sale de config.json de mpl-precios (catalog.json, "resenas_google"). -->
+    <div class="resenas-botones" id="resenas-botones" hidden>
+      <a class="boton-resenas" id="resenas-ver-todas" href="#" target="_blank" rel="noopener" hidden>Ver todas en Google</a>
+    </div>
+  </section>
+
   <footer class="pie">
     <img src="LOGO_MPL_sin_fondo.png" width="763" height="404" alt="MPL Juegos Digitales" loading="lazy">
     <!-- Horarios, entrega y atención presencial salen de config.json de mpl-precios (llegan en catalog.json):
@@ -199,6 +216,7 @@
         <button type="button" data-ir="pedido"><strong>Tu pedido</strong><span id="menu-pedido">Varios juegos en un solo WhatsApp</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
         <button type="button" data-ir="psplus"><strong>PS Plus</strong><span>Planes para PS4 y PS5</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
         <button type="button" data-ir="preguntas"><strong>Preguntas frecuentes</strong><span>Garantía, instalación, entrega y más</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
+        <button type="button" data-ir="resenas"><strong>Reseñas</strong><span id="menu-resenas">Lo que dicen nuestros clientes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
         <button type="button" data-ir="pie"><strong>Horarios y atención</strong><span id="menu-horarios">Horarios, entrega y atención presencial</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
         <button type="button" data-ir="consultar"><strong>Consultar por WhatsApp</strong><span>Con Mateo o Luca</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6z"/></svg></button>
       </div>
@@ -254,6 +272,7 @@
   <script src="js/banner.js"></script>
   <script src="js/buscar.js"></script>
   <script src="js/preguntas.js"></script>
+  <script src="js/resenas.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/pedido.js"></script>
   <script src="js/tienda.js"></script>

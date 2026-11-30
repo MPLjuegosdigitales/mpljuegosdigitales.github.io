@@ -92,7 +92,19 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Peso en la ficha: el de la ficha o el de `pesos.json`; el estimado se ve "~X GB (aproximado)". Cada entrada de
   pesos.json lleva su fuente (PS Store, editorial, PlayStation Blog o, si es estimado, la página en que se basa);
   nunca links del proveedor.
-- Orden de la portada: encabezado → banners → buscador y filtros (fijos al bajar) → destacado (GTA 6) → lista.
+- Orden de la portada: encabezado → banners → buscador y filtros (fijos al bajar) → destacado (GTA 6) → lista →
+  preguntas frecuentes → reseñas → pie.
+- Reseñas de Google (`js/resenas.js`): sección "Lo que dicen nuestros clientes" al final de la portada, justo arriba
+  del pie (el renglón "Reseñas" del menú ☰ lleva ahí). Muestra **todas** las reseñas completas de `resenas.json` (sin
+  filtrar por estrellas), de la más nueva a la más vieja, en tarjetas que se deslizan con el dedo (estrellas, texto
+  cortado en 4 líneas con "Ver más", nombre, fecha e ícono chico de Google en un solo color, aprobado). Arriba,
+  promedio y cantidad ("★ 4,9 · 12 reseñas en Google"); abajo, solo "Ver todas en Google" (link de config.json de
+  mpl-precios, `resenas_google.ver_todas`, llega en catalog.json; sin link, no se ve). Cada reseña lleva nombre,
+  estrellas (1 a 5), texto (puede ir vacío), fecha (dd/mm/aaaa) y `link` de Google Maps (maps.app.goo.gl,
+  goo.gl/maps, google.com/maps o maps.google.com, https); a la que le falte algo no se la muestra ni se la cuenta.
+  **La web no pide reseñas** (nada de "Dejanos tu reseña": los socios mandan el link por WhatsApp). Con el archivo
+  vacío no se ve nada de reseñas. `resenas.json` lo cargan los socios a mano copiando de Google (cómo, en el README);
+  **nunca inventar reseñas, ni de ejemplo** (para probar, una copia en una carpeta temporal). El bot no lo toca.
 - Banners: imágenes hechas por los socios (en `img/banner/`), **nunca modificadas ni recortadas**; solo se pasan a
   webp livianas, en dos tamaños cada una. `<picture>`: menos de 900 px de ancho, la de celular (1080×900); desde
   900 px, la de compu (1920×409). En un iPhone de 390×844 el banner (con los puntitos) no pasa del 45 % del alto,
