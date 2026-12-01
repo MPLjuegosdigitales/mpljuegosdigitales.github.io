@@ -60,6 +60,11 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Única excepción: el acento de ofertas `--oferta` (en css/tienda.css), solo para la etiqueta de la promoción,
   el botón de la sección y su aviso, y para el recuadro "Importante, leelo antes de empezar" de /instalar (pedido de
   Mateo, Parte S). No usarlo para nada más.
+- Temas de promoción (`promos.json`, pedido de Mateo del 01/12): una promoción con `"tema"` viste el botón de la
+  sección, su etiqueta y el encabezado con sus colores. Hoy solo `"Especial Navidad": {"tema": "navidad"}` (rojo
+  `--navidad-rojo`, verde `--navidad-verde`, dorado `--navidad-dorado`, guirnalda y copos en CSS). Se ve solo mientras
+  haya ofertas vigentes de esa promoción: al vencer, la sección vuelve a la de siempre o desaparece. Esos colores y
+  adornos no se usan para nada más.
 - Logo `LOGO_MPL_sin_fondo.png`: nunca modificarlo, recortarlo ni cambiarle colores.
 - Ícono de la web (el que muestran Google y la pestaña): `favicon.ico` en la raíz (16, 32 y 48 px),
   `img/favicon-192.png` y `img/apple-touch-icon.png` (180 px), sobre #2A0E36, el fondo de `img/vista-previa.png`.

@@ -40,6 +40,25 @@
   // Argentina). Cuando vencen todas, el juego vuelve a su precio normal ("contado") sin esperar al robot; los
   // que existen solo por la oferta ("solo_oferta") desaparecen.
   var PROMO_DEFECTO = 'Ofertas semanales', relojOfertas = null;
+  // Tema de cada promoción (promos.json: {"Especial Navidad": {"tema": "navidad"}}). Con tema, la etiqueta, el
+  // botón y el encabezado de la sección se visten con sus colores (css: .tema-navidad). Sin ofertas vigentes de
+  // esa promoción no se ve nada: el tema se va solo cuando vencen.
+  var promos = {};
+  function temaDe(promo) {
+    var p = promos[promo || PROMO_DEFECTO];
+    return p && typeof p.tema === 'string' && /^[a-z]+$/.test(p.tema) ? p.tema : '';
+  }
+  // El tema que comparten todos los juegos de la lista (con promociones mezcladas de distinto tema, ninguno).
+  function temaComun(lista) {
+    var tema = null;
+    for (var i = 0; i < lista.length; i++) {
+      if (!lista[i]._o) continue;
+      var t = temaDe(lista[i]._o.promo);
+      if (tema === null) tema = t;
+      else if (tema !== t) return '';
+    }
+    return tema || '';
+  }
 
   function refrescarOfertas() {
     var t = Date.now(), proxima = Infinity;
@@ -80,11 +99,7 @@
   function pago(j) { return j._o || j; }
   function descuento(o) { return o.anterior > o.contado ? Math.round((1 - o.contado / o.anterior) * 100) : 0; }
   function diaMes(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
-  function nombrePromos() {
-    var nombres = [];
-    juegos.forEach(function (j) { if (j._o && nombres.indexOf(j._o.promo) < 0) nombres.push(j._o.promo); });
-    return nombres.length === 1 ? nombres[0] || PROMO_DEFECTO : 'Ofertas';
-  }
+  function nombrePromos() { return nombrePromosDe(juegos); }
 
   // El botón de la sección va en la fila de filtros (lo arma index.html, para moverlo fácil). Sin ofertas
   // vigentes no aparece.
@@ -95,11 +110,15 @@
     botonOfertas.hidden = !hay;
     botonOfertas.textContent = hay ? nombrePromos() : '';
     botonOfertas.parentNode.classList.toggle('con-ofertas', hay);
+    var tema = hay ? temaComun(juegos) : '';
+    botonOfertas.className = 'boton-ofertas' + (tema ? ' tema-' + tema : '');
   }
 
   function etiquetaOferta(o) {
     var d = descuento(o);
-    return '<span class="etiqueta oferta">' + escapar(o.promo || PROMO_DEFECTO) + (d ? ' −' + d + '%' : '') + '</span>';
+    var tema = temaDe(o.promo);
+    return '<span class="etiqueta oferta' + (tema ? ' tema-' + tema : '') + '">' + escapar(o.promo || PROMO_DEFECTO) +
+      (d ? ' −' + d + '%' : '') + '</span>';
   }
 
   // El cartel de precio: con oferta, el precio anterior tachado, el nuevo y hasta cuándo vale.
@@ -115,14 +134,26 @@
       '<span class="vence">Válido hasta el ' + diaMes(o.hasta) + '</span>';
   }
 
-  // Arriba de la sección: si todas las ofertas que se ven vencen el mismo día, esa fecha (ya con el margen);
-  // si no, que cada tarjeta dice la suya ("Válido hasta el …" en el cartel de precio).
+  // Arriba de la sección: si todas las ofertas que se ven vencen el mismo día, esa fecha (ya con el margen); con
+  // dos fechas, las dos; si no, que cada tarjeta dice la suya ("Válido hasta el …" en el cartel de precio). Con una
+  // promoción con tema (promos.json), además su nombre como título.
   function avisoOfertas(visibles) {
-    var dias = [];
+    var dias = [], fines = [];
     visibles.forEach(function (j) {
-      if (j._o && dias.indexOf(diaMes(j._o.hasta)) < 0) dias.push(diaMes(j._o.hasta));
+      if (j._o && dias.indexOf(diaMes(j._o.hasta)) < 0) { dias.push(diaMes(j._o.hasta)); fines.push(j._o.hasta); }
     });
-    return dias.length === 1 ? 'Ofertas válidas hasta el <b>' + dias[0] + '</b>.' : 'Cada oferta indica hasta cuándo es válida.';
+    dias = fines.sort().map(diaMes);
+    var texto = dias.length === 1 ? 'Ofertas válidas hasta el <b>' + dias[0] + '</b>.' :
+      dias.length === 2 ? 'Ofertas válidas hasta el <b>' + dias[0] + '</b> o el <b>' + dias[1] + '</b>: cada juego indica la suya.' :
+      'Cada oferta indica hasta cuándo es válida.';
+    var tema = temaComun(visibles);
+    return tema ? '<strong class="aviso-titulo">' + escapar(nombrePromosDe(visibles)) + '</strong><span>' + texto + '</span>' : texto;
+  }
+  // "Especial Navidad" si todas las ofertas de la lista son de la misma promoción; si no, "Ofertas".
+  function nombrePromosDe(lista) {
+    var nombres = [];
+    lista.forEach(function (j) { if (j._o && nombres.indexOf(j._o.promo) < 0) nombres.push(j._o.promo); });
+    return nombres.length === 1 ? nombres[0] || PROMO_DEFECTO : 'Ofertas';
   }
 
   // ---------- Consolas ----------
@@ -321,6 +352,8 @@
     var aviso = $('aviso-ofertas');
     aviso.hidden = estado.consola !== 'ofertas' || !hay;
     if (!aviso.hidden) aviso.innerHTML = avisoOfertas(lista);
+    var temaAviso = aviso.hidden ? '' : temaComun(lista);
+    aviso.className = 'aviso-ofertas' + (temaAviso ? ' tema-' + temaAviso : '');
     sinResultados.hidden = hay || !juegos.length;
     cargarMas.hidden = mostrados >= lista.length;
     if (!cargarMas.hidden) cargarMas.textContent = 'Cargar más juegos (quedan ' + formato.format(lista.length - mostrados) + ')';
@@ -1284,9 +1317,10 @@
     fetch('sagas.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     fetch('destacado.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
     fetch('psplus.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch('generos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch('generos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch('promos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (datos) {
-    sinonimos = datos[1]; sagas = datos[2]; generos = datos[5] || {};
+    sinonimos = datos[1]; sagas = datos[2]; generos = datos[5] || {}; promos = datos[6] || {};
     aplicarCatalogo(datos[0]);
     avisarCatalogo(datos[0]);
     // Sin populares en el catálogo (el bot todavía no los armó) el botón no se muestra y se abre en Todos.
