@@ -41,6 +41,24 @@
       ]
     },
     {
+      "pregunta": "¿Qué tengo que cuidar al instalar el juego en PS5?",
+      "estado": "confirmada",
+      "respuesta": [
+        "Antes de escribir el código de verificación, fijate que sea el juego que pediste. Una vez usado el código, ya no se puede cambiar por otro juego. Tu garantía sigue igual: lo único que deja de ser posible es el cambio. Si te equivocaste de juego, frená y avisanos antes de seguir.",
+        "Durante la instalación:",
+        {
+          "lista": [
+            "El código de verificación sirve una sola vez. Escribilo con cuidado: si lo escribís mal o volvés atrás, se pierde, y conseguir uno nuevo tiene costo y demora.",
+            "Escribí el ID y la contraseña tal cual, respetando mayúsculas y minúsculas.",
+            "Mientras configurás el perfil (nombre, privacidad), no aprietes atrás ni ○: la consola te vuelve a pedir el código y el que usaste ya no sirve. Seguí siempre para adelante.",
+            "Si aparece “Uso compartido de consola y juego offline”, elegí “Activar”: es lo que hace que el juego funcione en tu usuario de siempre.",
+            "No hace falta suscribirse a PS Plus ni configurar nada más: omití todo lo que te ofrezca la consola."
+          ]
+        },
+        "Cuando empiece la descarga, salí del usuario descargador y entrá con tu usuario de siempre."
+      ]
+    },
+    {
       "pregunta": "¿Qué necesito para recibir el juego?",
       "estado": "confirmada",
       "respuesta": "Tu PS4 o PS5 con conexión a internet para descargarlo y espacio libre para el juego. Nosotros te pasamos la cuenta y el video con los pasos para instalarlo."
@@ -103,6 +121,7 @@
             "Cambiás cualquier dato de la cuenta.",
             "Iniciás sesión con esa cuenta en la web de PlayStation o en la PS App.",
             "Jugás con el usuario descargador, aunque sea como segundo jugador.",
+            "Volvés a entrar al usuario descargador para descargar de nuevo el juego. La única vez que se entra es para la solución del candado.",
             "Eliminás el usuario descargador: es la licencia de tu juego."
           ]
         }
