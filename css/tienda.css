@@ -970,6 +970,7 @@ body.con-pedido { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
   background: var(--lila); color: var(--violeta-oscuro); font: 800 18px/1 var(--cartel);
 }
 .guia-pasos strong, .importante strong { font-weight: 800; }
+.guia-nota { margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--texto); }
 .trabado {
   margin-top: 28px; padding: 20px 16px; border-radius: var(--radio);
   background: var(--franja); text-align: center;
