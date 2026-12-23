@@ -942,7 +942,7 @@ body.con-pedido { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
 
 /* ---------- Guías de instalación (instalar.html, js/instalar.js): se manda por WhatsApp después de la venta ---------- */
 .instalar { max-width: 760px; padding-top: 20px; }
-.instalar-pestanas.consolas { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+.instalar-pestanas.consolas { grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
 .instalar-pestanas button { font-size: 17px; }
 .guia { margin-top: 16px; }
 /* "Importante": la segunda excepción al amarillo de ofertas (pedido de Mateo, Parte S), solo para este recuadro */
@@ -958,6 +958,22 @@ body.con-pedido { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 16px;
   border-radius: var(--radio); background: var(--violeta-oscuro); object-fit: contain;
 }
+/* PS3: video de YouTube. La miniatura es un botón; al tocarla, js/instalar.js la cambia por el reproductor */
+.guia-youtube { position: relative; overflow: hidden; }
+.guia-youtube button, .guia-youtube iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent;
+}
+.guia-youtube button { cursor: pointer; }
+.guia-youtube button:focus-visible { outline-offset: -3px; border-radius: var(--radio); }
+.guia-youtube img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guia-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 68px; height: 68px; border-radius: 999px;
+  background: var(--lila); color: var(--violeta-oscuro);
+}
+.guia-play svg { width: 34px; height: 34px; fill: currentColor; }
+.guia-credito { margin: 2px 0 0; font-size: 13px; }
+.guia-credito a { display: inline-block; padding: 8px 0; color: var(--lila); }
 .guia-titulo { margin: 22px 0 0; font: 800 26px/1 var(--cartel); text-transform: uppercase; color: var(--texto); }
 .guia-pasos { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: paso; }
 .guia-pasos li {
