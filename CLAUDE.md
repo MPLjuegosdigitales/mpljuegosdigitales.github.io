@@ -138,12 +138,14 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   sección. Mensaje (con el saludo de siempre): "¡Hola Mateo! Quiero PS Plus Extra por 12 meses para PS5. Efectivo
   o transferencia: $147.999." El ahorro de 3 y 12 meses se calcula con el precio mensual de la misma consola.
 - Guías de instalación (`instalar.html`, `js/instalar.js`, archivos en `guias/`): página /instalar que se manda por
-  WhatsApp después de la venta ("mpljuegosdigitales.com/instalar#ps5" o "#ps4"; sin #, PS5). **No va en el menú ni en
-  la portada, lleva `noindex` y no está en el sitemap.** Pestañas PS5 / PS4; en cada una, el recuadro "Importante"
-  (amarillo), el video (`preload="none"`: no se baja hasta tocar play) y los pasos numerados; al final, "¿Te
+  WhatsApp después de la venta ("mpljuegosdigitales.com/instalar#ps5", "#ps4" o "#ps3"; sin #, PS5). **No va en el menú ni en
+  la portada, lleva `noindex` y no está en el sitemap.** Pestañas PS5 / PS4 / PS3; en cada una, el recuadro "Importante"
+  (amarillo), el video (PS5 y PS4, `preload="none"`: no se baja hasta tocar play) y los pasos numerados; al final, "¿Te
   trabaste?" con WhatsApp (el menú de Mateo y Luca) e Instagram; su horario sale de config.json de mpl-precios
   (`horarios_atencion`, llega en catalog.json), como el del pie, nunca fijo. **Los textos son los aprobados de
   `Desktop\MPL\guias\guias.md`, palabra por palabra (salvo el horario), y los videos y portadas van tal cual** (sin recomprimir ni
-  recortar): no cambiarlos sin que los aprueben los socios. Videos de menos de 50 MB cada uno. El bot no toca
-  `instalar.html` ni `guias/`.
+  recortar): no cambiarlos sin que los aprueben los socios. Videos de menos de 50 MB cada uno. **El video de PS3
+  no es un archivo de `guias/`: es de YouTube** (https://youtu.be/dmjV69PZqLg, canal MODO XMP, con su crédito abajo);
+  no descargarlo ni subirlo. Se ve solo la miniatura; el reproductor (youtube-nocookie.com) se carga al tocarla y se
+  saca al cambiar de pestaña. El bot no toca `instalar.html` ni `guias/`.
 - Menú de WhatsApp de Mateo y Luca: `js/contacto.js` (los números están solo ahí); lo usan la tienda y /instalar.
