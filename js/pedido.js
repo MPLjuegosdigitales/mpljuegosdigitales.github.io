@@ -29,6 +29,7 @@
   var GUARDADO = 'mpl-pedido';
   var VERSION = 1;
   var GUARDADOS_MAXIMO = 24;      // lo guardado que ya no existe no cuenta para el tope, pero tampoco se acumula
+  var DEMORA = 'demora más';      // nota de lo que no tiene entrega inmediata
   var PLANES = /^[a-z0-9_-]{1,24}$/, MESES = /^(1|3|12)$/, CONSOLA = /^PS[45]$/;
 
   function texto(v, largo) { return typeof v === 'string' && v.trim() && v.length <= largo ? v.trim() : ''; }
@@ -96,11 +97,17 @@
     return (hayJuegos ? 'Juegos en cuenta primaria. ' : '') + 'Efectivo o transferencia.';
   }
 
+  // Si algo del pedido demora más que el resto, se dice una vez, al final. cuanto: "hasta 24 horas" o vacío.
+  function avisoDemora(resueltos, cuanto) {
+    var hay = resueltos.some(function (r) { return (r.notas || []).indexOf(DEMORA) >= 0; });
+    return hay && cuanto ? '\nLo que demora más puede tardar ' + cuanto + '.' : '';
+  }
+
   // El mensaje sin el saludo ("¡Hola Mateo! " lo agrega la hoja de contactos).
-  function mensaje(resueltos, pesos) {
+  function mensaje(resueltos, pesos, demora) {
     return 'Quiero pedir:\n\n' +
       resueltos.map(function (r, i) { return (i + 1) + '. ' + linea(r, pesos); }).join('\n') +
-      '\n\nTotal: ' + pesos(total(resueltos)) + '\n' + pie(resueltos);
+      '\n\nTotal: ' + pesos(total(resueltos)) + '\n' + pie(resueltos) + avisoDemora(resueltos, demora);
   }
 
   function largoLink(numero, textoCompleto) {
@@ -127,7 +134,7 @@
   }
 
   var api = {
-    TOPE: TOPE, LARGO_MAXIMO_LINK: LARGO_MAXIMO_LINK,
+    TOPE: TOPE, DEMORA: DEMORA, LARGO_MAXIMO_LINK: LARGO_MAXIMO_LINK,
     leer: leer, guardar: guardar, limpiar: limpiar, id: id,
     linea: linea, total: total, pie: pie, mensaje: mensaje, largoLink: largoLink, cambios: cambios
   };

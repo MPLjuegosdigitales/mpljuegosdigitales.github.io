@@ -60,10 +60,31 @@
     return tema || '';
   }
 
+  // "luego": {desde, contado}: el precio normal cambia solo ese minuto (hora de Argentina), sin esperar al robot. El
+  // tachado de sus ofertas, que es el precio normal, cambia con él. Devuelve cuándo cambia, si todavía falta.
+  function aplicarLuego(j, t) {
+    if (!j.luego || !(j.luego.contado > 0)) return Infinity;
+    var desde = Date.parse(j.luego.desde);
+    if (!(desde < t)) return desde || Infinity;
+    var antes = j.contado;
+    ['contado', 'cuota', 'tarjeta'].forEach(function (c) { if (j.luego[c]) j[c] = j.luego[c]; });
+    (j.ofertas || []).forEach(function (o) { if (o.anterior === antes) o.anterior = j.contado; });
+    delete j.luego;
+    return Infinity;
+  }
+
+  // Juegos y planes sin entrega inmediata ("demora": true). Cuánto, en "demora_sin_stock" de catalog.json. Con el precio
+  // de una oferta o de una copia nuestra no va, y en una preventa tampoco (ya dice cuándo sale).
+  var demoraLarga = '';
+  function tieneDemora(j) { return !!j.demora && !j._o && !preventaDe(j); }
+  function avisoDemora(que) { return 'La entrega de este ' + que + ' demora más' + (demoraLarga ? ': puede tardar ' + demoraLarga : '') + '.'; }
+  function mensajeDemora() { return ' Ya vi que la entrega demora más' + (demoraLarga ? ' (' + demoraLarga + ')' : '') + '.'; }
+
   function refrescarOfertas() {
     var t = Date.now(), proxima = Infinity;
     todos.forEach(function (j) {
       j._o = null;
+      proxima = Math.min(proxima, aplicarLuego(j, t));
       (j.ofertas || []).forEach(function (o) {
         var fin = Date.parse(o.hasta);
         if (!(fin >= t) || !(o.contado > 0)) return;          // vencida o con datos rotos: no se usa
@@ -437,7 +458,9 @@
     var consolas = CONSOLAS_PS.filter(function (c) {
       var porPlan = precios && precios[c];
       return porPlan && planes && planes.length && planes.every(function (p) {
-        return porPlan[p.id] && MESES_PS.every(function (m) { return porPlan[p.id][m] && porPlan[p.id][m].contado > 0; });
+        return porPlan[p.id] && MESES_PS.every(function (m) {
+          if (porPlan[p.id][m]) aplicarLuego(porPlan[p.id][m], Date.now());
+          return porPlan[p.id][m] && porPlan[p.id][m].contado > 0; });
       });
     });
     psPlus = consolas.length ? { precios: precios, textos: textos, consolas: consolas } : null;
@@ -491,6 +514,7 @@
               '<span class="rotulo">' + rotuloPago() + ' · ' + nombreDuracion(mesesPs) + ' · ' + consolaPs + '</span>' +
               '<span class="contado">' + pesos(precio.contado) + '</span>' + lineaCuotas(precio) +
               (ahorro ? '<span class="ahorro">Ahorrás ' + pesos(ahorro) + ' contra pagar mes a mes</span>' : '') +
+              (precio.demora ? '<span class="plan-demora">' + escapar(avisoDemora('plan')) + '</span>' : '') +
             '</p>' +
             '<button class="boton-pedir" type="button" data-plan="' + escapar(p.id) + '">' + ICONO_WA + 'Pedir</button>' +
             botonAgregar('p|' + p.id + '|' + mesesPs + '|' + consolaPs,
@@ -512,10 +536,10 @@
     var boton = e.target.closest('[data-plan]');
     if (!boton) return;
     var plan = psPlus.textos.planes.filter(function (p) { return p.id === boton.getAttribute('data-plan'); })[0];
-    var precio = pesos(precioPs(plan.id, mesesPs).contado);
+    var elegido = precioPs(plan.id, mesesPs), precio = pesos(elegido.contado);
     // Con el saludo de abrirHoja: "¡Hola Mateo! Quiero PS Plus Extra por 12 meses para PS5. Efectivo o transferencia: $147.999."
     abrirHoja('Quiero PS Plus ' + plan.nombre + ' por ' + nombreDuracion(mesesPs) + ' para ' + consolaPs +
-      '. Efectivo o transferencia: ' + precio + '.',
+      '. Efectivo o transferencia: ' + precio + '.' + (elegido.demora ? mensajeDemora() : ''),
       'PS Plus ' + plan.nombre + ' · ' + nombreDuracion(mesesPs) + ' · ' + consolaPs + ' · ' + precio);
   });
 
@@ -529,7 +553,8 @@
   // ---------- WhatsApp ----------
 
   function mensajeJuego(j) {
-    return 'Quiero pedir ' + j.nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) + referencia(j);
+    return 'Quiero pedir ' + j.nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) +
+      (tieneDemora(j) ? mensajeDemora() : '') + referencia(j);
   }
 
   // Última línea del pedido, para saber de dónde sale el precio: "Ref. O7" (oferta del Issue #7), "Ref. S" (copia de
@@ -547,7 +572,7 @@
 
   function pedir(j) {
     abrirHoja(mensajeJuego(j), j.nombre + ' · ' + j.consola + ' · ' + pesos(j._precio) +
-      (j._o ? ' · oferta hasta el ' + diaMes(j._o.hasta) : ''));
+      (j._o ? ' · oferta hasta el ' + diaMes(j._o.hasta) : tieneDemora(j) ? ' · la entrega demora más' : ''));
   }
 
   grilla.addEventListener('click', function (e) {
@@ -718,7 +743,8 @@
 
   function abrirFicha(j) {
     fichaJuego = j;
-    var datos = [['Audio', j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
+    // "audio_oferta": el idioma es el de las cuentas de la oferta; vencida, no se sabe y no se muestra.
+    var datos = [['Audio', j.audio_oferta && !j._o ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
     var etiquetas = '<span class="etiqueta consola">' + escapar(j.consola) + '</span>' +
       (j._o ? etiquetaOferta(j._o) : '') +
       etiquetasDe(j).map(function (e) { return '<span class="etiqueta">' + escapar(e) + '</span>'; }).join('');
@@ -734,6 +760,7 @@
         return '<dt>' + d[0] + '</dt><dd>' + escapar(d[1]) + '</dd>';
       }).join('') + '</dl>' : '') +
       '<p class="precio' + (j._o ? ' en-oferta' : '') + '">' + cartelPrecio(j) + '</p>' +
+      (tieneDemora(j) ? '<p class="ficha-nota">' + escapar(avisoDemora('juego')) + '</p>' : '') +
       '<button class="boton-pedir" type="button" data-pedir-ficha>' + ICONO_WA + 'Pedir</button>' +
       botonAgregarJuego(j);
     fichaCuerpo.scrollTop = 0;
@@ -864,6 +891,7 @@
               '<span class="contado">' + pesos(e.juego._precio) + '</span>' +
               (conCuotas ? lineaCuotas(pago(e.juego)) : '<span class="rotulo">' + rotuloPago() + '</span>') +
               (e.juego._o ? '<span class="vence">' + escapar(e.juego._o.promo) + ', hasta el ' + diaMes(e.juego._o.hasta) + '</span>' : '') +
+              (tieneDemora(e.juego) ? '<span class="vence">' + escapar(avisoDemora('juego')) + '</span>' : '') +
             '</p>' +
             '<button class="boton-pedir" type="button" data-destacado="' + i + '">' + ICONO_WA + (e.preventa ? 'Reservar' : 'Pedir') + '</button>' +
             botonAgregarJuego(e.juego) +
@@ -877,7 +905,8 @@
     if (!b) return;
     var ed = edicionesDestacado[+b.getAttribute('data-destacado')], j = ed.juego;
     var nombre = ed.cfg.en_el_mensaje || j.nombre;
-    abrirHoja('Quiero ' + (ed.preventa ? 'reservar ' : 'pedir ') + nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) + referencia(j),
+    abrirHoja('Quiero ' + (ed.preventa ? 'reservar ' : 'pedir ') + nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) +
+      (tieneDemora(j) ? mensajeDemora() : '') + referencia(j),
       nombre + ' · ' + j.consola + ' · ' + pesos(j._precio));
   });
 
@@ -946,6 +975,7 @@
     if (esRetro(j)) notas.push(RETRO);
     if (pre) notas.push('reserva' + (pre.fecha ? ', sale el ' + pre.fecha : ''));
     if ((j.etiquetas || []).indexOf('Solo DLC') >= 0) notas.push('Solo DLC');
+    if (tieneDemora(j)) notas.push(P.DEMORA);
     return notas;
   }
 
@@ -958,7 +988,7 @@
       var precio = plan && (psPlus.precios[item.c][item.p] || {})[item.m];
       if (!precio || !(precio.contado > 0)) return null;
       return { id: clave, tipo: 'psplus', nombre: 'PS Plus ' + plan.nombre + ' por ' + nombreDuracion(item.m),
-               consola: item.c, notas: [], precio: precio.contado, oferta: null, ref: '' };
+               consola: item.c, notas: precio.demora ? [P.DEMORA] : [], precio: precio.contado, oferta: null, ref: '' };
     }
     var j = porId[clave];
     if (!j) return null;
@@ -1188,7 +1218,7 @@
       if (!hojaPedido.open) return;                                       // cerraron la lista mientras se revisaba
       var e = estadoPedido(), n = e.resueltos.length;
       if (nuevos !== 0 || !n) { cuerpoPedido.scrollTop = 0; return; }      // los avisos están arriba de todo
-      var texto = P.mensaje(e.resueltos, pesos);
+      var texto = P.mensaje(e.resueltos, pesos, demoraLarga);
       // Red de seguridad: con el tope de P.TOPE el link siempre entra (lo controla pruebas/test_pedido.js de
       // mpl-precios), pero si alguna vez no entrara se avisa en vez de mandar un mensaje cortado.
       var largo = Math.max.apply(null, Object.keys(CONTACTOS).map(function (c) {
@@ -1229,6 +1259,7 @@
     todos = datos.juegos || [];
     catalogoActualizado = datos.actualizado || null;
     conCuotas = datos.mostrar_cuotas === true;
+    demoraLarga = typeof datos.demora_sin_stock === 'string' ? datos.demora_sin_stock : '';
     refrescarOfertas();
     pintarAclaracion();
     var texto = textoActualizado(datos.actualizado);
