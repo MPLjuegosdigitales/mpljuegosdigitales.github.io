@@ -743,7 +743,8 @@
 
   function abrirFicha(j) {
     fichaJuego = j;
-    var datos = [['Audio', j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
+    // "audio_oferta": el idioma es el de las cuentas de la oferta; vencida, no se sabe y no se muestra.
+    var datos = [['Audio', j.audio_oferta && !j._o ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
     var etiquetas = '<span class="etiqueta consola">' + escapar(j.consola) + '</span>' +
       (j._o ? etiquetaOferta(j._o) : '') +
       etiquetasDe(j).map(function (e) { return '<span class="etiqueta">' + escapar(e) + '</span>'; }).join('');

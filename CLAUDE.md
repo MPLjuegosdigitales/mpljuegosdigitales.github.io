@@ -51,9 +51,10 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   `catalog.json` traiga `mostrar_cuotas: false`.
 - `luego` (`{desde, contado}`, en un juego o un plan de PS Plus): a esa hora su precio normal pasa solo a ese contado, y también el tachado de
   sus ofertas. Lo pone el bot cuando ya se sabe que el precio va a cambiar.
+- `audio_oferta: true`: el audio es el de las cuentas de la oferta; cuando vence, la ficha deja de mostrarlo.
 - `demora: true` (en un juego o en un plan de PS Plus): no tiene entrega inmediata. La ficha, el plan y el destacado dicen
-  "La entrega de este juego demora más: puede tardar hasta 6 horas." y el WhatsApp, "Ya vi que la entrega demora más
-  (hasta 6 horas)."; en un pedido de varios, "(demora más)" en esa línea y una sola aclaración al final. El tiempo es
+  "La entrega de este juego demora más: puede tardar hasta 24 horas." y el WhatsApp, "Ya vi que la entrega demora más
+  (hasta 24 horas)."; en un pedido de varios, "(demora más)" en esa línea y una sola aclaración al final. El tiempo es
   `demora_sin_stock` de config.json de mpl-precios (llega en catalog.json). Con una oferta o una preventa no va.
 - Un juego que hoy no podemos vender no está en catalog.json: vuelve solo, con su carátula (las de `img/j/` no se borran).
 - Para ver la web en el celular sin publicar: `python -m http.server 8765 --bind 0.0.0.0` en la carpeta y abrir

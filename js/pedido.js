@@ -97,7 +97,7 @@
     return (hayJuegos ? 'Juegos en cuenta primaria. ' : '') + 'Efectivo o transferencia.';
   }
 
-  // Si algo del pedido demora más que el resto, se dice una vez, al final. cuanto: "hasta 6 horas" o vacío.
+  // Si algo del pedido demora más que el resto, se dice una vez, al final. cuanto: "hasta 24 horas" o vacío.
   function avisoDemora(resueltos, cuanto) {
     var hay = resueltos.some(function (r) { return (r.notas || []).indexOf(DEMORA) >= 0; });
     return hay && cuanto ? '\nLo que demora más puede tardar ' + cuanto + '.' : '';
