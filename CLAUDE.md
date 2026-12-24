@@ -51,6 +51,8 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   `catalog.json` traiga `mostrar_cuotas: false`.
 - `luego` (`{desde, contado}`, en un juego o un plan de PS Plus): a esa hora su precio normal pasa solo a ese contado, y también el tachado de
   sus ofertas. Lo pone el bot cuando ya se sabe que el precio va a cambiar.
+- `precio_normal: true` (en una entrada de `ofertas`): el juego está en la promoción pero hoy sale menos que su oferta. Lleva
+  la etiqueta, la fecha y su precio de hoy, sin tachado ni Ref.; si tiene `demora`, se avisa.
 - `audio_oferta: true`: el audio es el de las cuentas de la oferta; cuando vence, la ficha deja de mostrarlo.
 - `demora: true` (en un juego o en un plan de PS Plus): no tiene entrega inmediata. La ficha, el plan y el destacado dicen
   "La entrega de este juego demora más: puede tardar hasta 24 horas." y el WhatsApp, "Ya vi que la entrega demora más
