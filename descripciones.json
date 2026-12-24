@@ -105,7 +105,8 @@
         "CRASH TEAM RACING Nitro-Fueled + Spyro Game Bundle": [
           "Crash Team Racing Nitro-Fueled",
           "Spyro Reignited Trilogy: Spyro the Dragon, Spyro 2: Ripto's Rage! y Spyro: Year of the Dragon, remasterizados"
-        ]
+        ],
+        "Crash Team Racing Nitro-Fueled": []
       },
       "generos": [
         "Carreras",
@@ -1204,7 +1205,8 @@
         "ASSASSIN'S CREED Antiquity Pack": [
           "Assassin's Creed Origins",
           "Assassin's Creed Odyssey"
-        ]
+        ],
+        "Assassin's Creed Origins": []
       }
     },
     "Assassin's Creed: The Ezio Collection": {
@@ -2061,7 +2063,8 @@
           "Mini libro de arte digital, aplicación con la banda sonora y avatares",
           "El contenido de la Edición Digital Deluxe",
           "Trajes, guantes y opciones del BB Pod en oro y plata, más parches para la mochila"
-        ]
+        ],
+        "Death Stranding": []
       }
     },
     "Death Stranding 2: On the Beach": {
@@ -2086,7 +2089,8 @@
           "Tanjiro, Nezuko, Zenitsu e Inosuke en su versión de la Academia Kimetsu",
           "Uniformes de la Mansión de las Mariposas para los protagonistas",
           "Avatares para tu perfil de PlayStation"
-        ]
+        ],
+        "Demon Slayer (Kimetsu no Yaiba) The Hinokami Chronicles": []
       }
     },
     "Demon Slayer: The Hinokami Chronicles 2": {
@@ -2534,7 +2538,8 @@
         "Lucha"
       ],
       "ediciones": {
-        "DRAGON BALL Z: Kakarot": []
+        "DRAGON BALL Z: Kakarot": [],
+        "Dragon Ball Z: Kakarot Daima Edition": []
       }
     },
     "Dragon Quest III HD-2D Remake": {
@@ -2994,7 +2999,8 @@
         "Aventura"
       ],
       "ediciones": {
-        "FAR CRY 3 Classic Edition": []
+        "FAR CRY 3 Classic Edition": [],
+        "Far Cry 3": []
       }
     },
     "Far Cry 4": {
@@ -3041,7 +3047,8 @@
           "La expansión Entre mundos",
           "El pase de temporada, con las expansiones de Vaas, Pagan Min y Joseph Seed",
           "El paquete Ultimate"
-        ]
+        ],
+        "Far Cry 6": []
       }
     },
     "Far Cry New Dawn": {
@@ -4183,7 +4190,11 @@
       ],
       "ediciones": {
         "JURASSIC WORLD EVOLUTION 2": [],
-        "JURASSIC WORLD Evolution 2: Deluxe Edition": []
+        "JURASSIC WORLD Evolution 2: Deluxe Edition": [],
+        "Jurassic World Evolution 2 + TODOS los DLC y Expansiones": [
+          "El juego completo",
+          "Todos los DLC y las expansiones"
+        ]
       }
     },
     "Jurassic World Evolution 3": {
@@ -4965,7 +4976,11 @@
       "ediciones": {
         "MARVEL SPIDER MAN": [],
         "Marvel’s Spider-Man (INGLES)": [],
-        "Marvel's Spider-Man Remastered": []
+        "Marvel's Spider-Man Remastered": [],
+        "Marvel's Spider-Man: Game of the Year Edition": [
+          "El juego completo",
+          "La expansión La ciudad que nunca duerme, con sus tres capítulos: El atraco, Guerras territoriales y Un rayo de esperanza"
+        ]
       }
     },
     "Marvel's Spider-Man: Miles Morales": {
@@ -5257,7 +5272,8 @@
         "Aventura"
       ],
       "ediciones": {
-        "MIDDLE EARTH: Shadow Of Mordor": []
+        "MIDDLE EARTH: Shadow Of Mordor": [],
+        "La Tierra Media: Sombras de Mordor": []
       }
     },
     "La Tierra Media: Sombras de Guerra": {
@@ -6259,7 +6275,8 @@
         "Acción"
       ],
       "ediciones": {
-        "PAY DAY 2 CRIMEWAVE EDITION": []
+        "PAY DAY 2 CRIMEWAVE EDITION": [],
+        "Payday 2": []
       }
     },
     "Payday 3": {
@@ -6735,7 +6752,8 @@
       ],
       "ediciones": {
         "RESIDENT EVIL 2: Remake": [],
-        "RESIDENT EVIL 2 ORIGINAL": []
+        "RESIDENT EVIL 2 ORIGINAL": [],
+        "RESIDENT EVIL 2 Deluxe Edition": []
       }
     },
     "Resident Evil 3": {
@@ -6814,7 +6832,11 @@
         "Acción"
       ],
       "ediciones": {
-        "RESIDENT EVIL 8: Village": []
+        "RESIDENT EVIL 8: Village": [],
+        "Resident Evil Village Gold Edition": [
+          "El juego completo",
+          "La Expansión de los Winters: la historia Las sombras de Rose, el modo en tercera persona y más personajes para Los Mercenarios"
+        ]
       }
     },
     "Resident Evil Code: Veronica X": {
@@ -7141,7 +7163,8 @@
         "Aventura"
       ],
       "ediciones": {
-        "SAND LAND": []
+        "SAND LAND": [],
+        "SAND LAND Deluxe Edition": []
       }
     },
     "Saros": {
@@ -8633,7 +8656,8 @@
         "Aventura"
       ],
       "ediciones": {
-        "THE QUARRY Deluxe Edition": []
+        "THE QUARRY Deluxe Edition": [],
+        "The Quarry": []
       }
     },
     "The Relic: First Guardian": {
@@ -9073,7 +9097,8 @@
         "Deportes"
       ],
       "ediciones": {
-        "UFC 4 Deluxe Edition": []
+        "UFC 4 Deluxe Edition": [],
+        "UFC 4": []
       }
     },
     "UFC 5": {
@@ -9727,6 +9752,764 @@
       ],
       "ediciones": {
         "KINGDOM HEARTS Collection [I～III]": []
+      }
+    },
+    "MLB The Show 26": {
+      "sinopsis": "El béisbol de las Grandes Ligas, con los equipos y jugadores oficiales. Podés llevar a tu propio pelotero hasta la cima, dirigir una franquicia o armar un equipo soñado con cartas.",
+      "generos": [
+        "Deportes",
+        "Simulación"
+      ],
+      "ediciones": {
+        "MLB The Show 26": []
+      }
+    },
+    "MLB The Show 24": {
+      "sinopsis": "Béisbol con licencia oficial de las Grandes Ligas, edición 2024. Tiene modo carrera, franquicia, equipos armados con cartas y capítulos que repasan momentos históricos del deporte.",
+      "generos": [
+        "Deportes",
+        "Simulación"
+      ],
+      "ediciones": {
+        "MLB The Show 24": []
+      }
+    },
+    "Crash Bandicoot 4: It's About Time": {
+      "sinopsis": "Crash y Coco saltan entre dimensiones para frenar a Cortex y N. Tropy, justo donde terminó la trilogía original. Máscaras que alteran el tiempo y la gravedad, y niveles bien exigentes.",
+      "generos": [
+        "Plataformas",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Crash Bandicoot 4: It's About Time": []
+      }
+    },
+    "MX vs ATV Legends": {
+      "sinopsis": "Motos de cross, cuatriciclos y buggies en circuitos embarrados y grandes escenarios abiertos. El modo carrera te lleva de principiante a figura del off-road.",
+      "generos": [
+        "Carreras",
+        "Deportes"
+      ],
+      "ediciones": {
+        "MX vs ATV Legends": []
+      }
+    },
+    "Disney • Pixar Up": {
+      "sinopsis": "La aventura de la película: Carl, Russell y el perro Dug recorren la selva sudamericana entre saltos, acertijos y animales salvajes. Un clásico para jugar en familia.",
+      "generos": [
+        "Aventura",
+        "Plataformas",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Disney • Pixar Up": []
+      }
+    },
+    "Commandos 2: HD Remaster": {
+      "sinopsis": "Un grupo de comandos aliados se infiltra detrás de las líneas enemigas en la Segunda Guerra Mundial. Cada uno tiene su habilidad, y sin un buen plan no se sale vivo. Clásico de táctica, con gráficos renovados.",
+      "generos": [
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Commandos 2: HD Remaster": []
+      }
+    },
+    "Five Nights at Freddy's": {
+      "sinopsis": "Primera noche como guardia de seguridad en una pizzería, y los muñecos animatrónicos se mueven solos. Vigilás las cámaras, cerrás puertas y cuidás la electricidad hasta las seis de la mañana.",
+      "generos": [
+        "Terror",
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Five Nights at Freddy's": []
+      }
+    },
+    "LEGO Batman: El Legado del Caballero de la Noche": {
+      "sinopsis": "La historia de Bruce Wayne, desde su entrenamiento hasta convertirse en leyenda, contada con ladrillos y humor. Una Gotham abierta para recorrer, con peleas y gadgets.",
+      "generos": [
+        "Acción",
+        "Aventura",
+        "Familiar"
+      ],
+      "ediciones": {
+        "LEGO Batman: El Legado del Caballero de la Noche": []
+      }
+    },
+    "The Last of Us Completo": {
+      "sinopsis": "Los dos juegos de la saga en un solo paquete: el viaje de Joel y Ellie por un país arrasado por la infección y, años después, la búsqueda de venganza de Ellie en Seattle.",
+      "generos": [
+        "Acción",
+        "Aventura",
+        "Terror"
+      ],
+      "ediciones": {
+        "The Last of Us Completo": []
+      }
+    },
+    "FATAL FRAME: Mask of the Lunar Eclipse": {
+      "sinopsis": "Unas jóvenes vuelven a la isla donde desaparecieron de chicas y de la que casi no recuerdan nada. La única defensa contra los fantasmas es una cámara de fotos. Terror japonés clásico.",
+      "generos": [
+        "Terror",
+        "Aventura"
+      ],
+      "ediciones": {
+        "FATAL FRAME: Mask of the Lunar Eclipse": []
+      }
+    },
+    "Twisted Metal: Black": {
+      "sinopsis": "Combate de autos armados hasta los dientes, en la entrega más oscura de la saga. Cada conductor sale de un manicomio con una historia perturbadora y un deseo por cumplir.",
+      "generos": [
+        "Acción",
+        "Carreras"
+      ],
+      "ediciones": {
+        "Twisted Metal: Black": []
+      }
+    },
+    "Wolfenstein II": {
+      "sinopsis": "B.J. Blazkowicz enciende la resistencia en unos Estados Unidos ocupados por los nazis. Tiros a dos manos, sigilo cuando conviene y personajes muy bien escritos.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Wolfenstein II": []
+      }
+    },
+    "Balatro": {
+      "sinopsis": "Póker mezclado con construcción de mazos: armás manos, sumás comodines que rompen las reglas y buscás puntajes absurdos. Cada partida sale distinta y cuesta mucho soltarlo.",
+      "generos": [
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Balatro": []
+      }
+    },
+    "Danganronpa 1•2 Reload": {
+      "sinopsis": "Los dos primeros Danganronpa juntos. Estudiantes encerrados por un oso siniestro solo pueden salir si matan a un compañero sin que los descubran. Investigás y encontrás al culpable en juicios frenéticos.",
+      "generos": [
+        "Aventura"
+      ],
+      "ediciones": {
+        "Danganronpa 1•2 Reload": []
+      }
+    },
+    "God of War Laufey": {
+      "sinopsis": "Faye, la guerrera gigante que fue esposa de Kratos, es la protagonista. Despierta en un más allá donde se cruzan dioses muertos de distintas mitologías y se abre paso con su espada y poderes del alma.",
+      "generos": [
+        "Acción",
+        "Aventura"
+      ],
+      "ediciones": {
+        "God of War Laufey": []
+      }
+    },
+    "Just Dance 2026": {
+      "sinopsis": "El juego de baile para mover a toda la casa: elegís una canción, seguís la coreografía de la pantalla y sumás puntos, solo o con amigos.",
+      "generos": [
+        "Familiar"
+      ],
+      "ediciones": {
+        "Just Dance 2026": []
+      }
+    },
+    "MX vs. ATV Supercross Encore": {
+      "sinopsis": "Supercross y motocross en más de 35 pistas, con motos y cuatriciclos. Saltos, derrapes y carreras al aire libre, en la versión ampliada del juego.",
+      "generos": [
+        "Carreras",
+        "Deportes"
+      ],
+      "ediciones": {
+        "MX vs. ATV Supercross Encore": []
+      }
+    },
+    "Persona 3 Reload": {
+      "sinopsis": "De día sos un estudiante que hace amigos; a medianoche explorás una torre llena de criaturas durante una hora que nadie más percibe. Nueva versión, hecha desde cero, de un clásico del rol japonés.",
+      "generos": [
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Persona 3 Reload": []
+      }
+    },
+    "V Rising": {
+      "sinopsis": "Sos un vampiro que despierta débil después de siglos. Cazás para recuperar fuerzas, levantás tu castillo y evitás el sol en un mundo abierto, solo o con otros jugadores.",
+      "generos": [
+        "Acción",
+        "Rol (RPG)",
+        "Aventura"
+      ],
+      "ediciones": {
+        "V Rising": []
+      }
+    },
+    "Wasteland 3": {
+      "sinopsis": "Un grupo de rangers llega a un Colorado congelado, después del fin del mundo, para conseguir ayuda para su gente. Combate por turnos y decisiones que cambian la historia, también en cooperativo.",
+      "generos": [
+        "Rol (RPG)",
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Wasteland 3": []
+      }
+    },
+    "[Prototype]": {
+      "sinopsis": "Alex Mercer despierta sin memoria en una Nueva York infectada, capaz de cambiar de forma y absorber a cualquiera. Mundo abierto con poderes desmedidos: corrés por los edificios y usás el cuerpo como arma.",
+      "generos": [
+        "Acción",
+        "Aventura"
+      ],
+      "ediciones": {
+        "[Prototype]": []
+      }
+    },
+    "Prototype 2": {
+      "sinopsis": "El sargento James Heller persigue a Alex Mercer, a quien culpa por la muerte de su familia. Con los mismos poderes que su enemigo, arrasa una Nueva York dividida por el virus.",
+      "generos": [
+        "Acción",
+        "Aventura"
+      ],
+      "ediciones": {
+        "Prototype 2": []
+      }
+    },
+    "Aliens: Fireteam Elite": {
+      "sinopsis": "Escuadrón de tres marines coloniales contra oleadas de xenomorfos. Elegís una clase, mejorás tu equipo y avanzás por campañas con amigos o con compañeros controlados por el juego.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Aliens: Fireteam Elite": []
+      }
+    },
+    "Attack on Titan 2": {
+      "sinopsis": "Te sumás a la Legión de Reconocimiento con un soldado creado por vos y vivís la historia del animé. Te colgás entre edificios a toda velocidad para cortar la nuca de los titanes.",
+      "generos": [
+        "Acción"
+      ],
+      "ediciones": {
+        "Attack on Titan 2": []
+      }
+    },
+    "Beat Saber": {
+      "sinopsis": "Con un sable de luz en cada mano, cortás bloques al ritmo de la música mientras esquivás obstáculos. Fácil de entender, y se transpira de verdad.",
+      "generos": [
+        "Acción",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Beat Saber": []
+      }
+    },
+    "Beholder: Conductor": {
+      "sinopsis": "Trabajás como conductor de un tren en un Estado totalitario: revisás equipajes, espiás a los pasajeros y decidís a quién denunciar. Cada elección tiene su precio.",
+      "generos": [
+        "Aventura",
+        "Simulación",
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Beholder: Conductor": []
+      }
+    },
+    "Bombanana!": {
+      "sinopsis": "Tres monos, uno ciego, uno sordo y uno mudo, tienen que desactivar una bomba. Cada jugador sabe solo una parte, así que hay que entenderse como se pueda antes de que explote. Cooperativo de tres.",
+      "generos": [
+        "Estrategia",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Bombanana!": []
+      }
+    },
+    "Brothers: A Tale of Two Sons": {
+      "sinopsis": "Dos hermanos salen a buscar la cura para su padre enfermo. Manejás a los dos a la vez, uno con cada palanca, en un cuento corto, hermoso y muy emotivo.",
+      "generos": [
+        "Aventura"
+      ],
+      "ediciones": {
+        "Brothers: A Tale of Two Sons": []
+      }
+    },
+    "Brothers: A Tale of Two Sons Remake": {
+      "sinopsis": "El viaje de los dos hermanos que buscan salvar a su padre, rehecho con gráficos actuales. Cada palanca mueve a uno, y también se puede jugar de a dos en el mismo sillón.",
+      "generos": [
+        "Aventura"
+      ],
+      "ediciones": {
+        "Brothers: A Tale of Two Sons Remake": []
+      }
+    },
+    "Cairn": {
+      "sinopsis": "Aava quiere llegar a la cima de una montaña que nadie logró escalar. Movés cada mano y cada pie, elegís la ruta y cuidás los clavos, la comida y las fuerzas.",
+      "generos": [
+        "Aventura",
+        "Simulación"
+      ],
+      "ediciones": {
+        "Cairn": []
+      }
+    },
+    "CleanSheet Futbol 2": {
+      "sinopsis": "Te ponés los guantes y atajás en primera persona: penales, tiros libres, córners y mano a mano. Hay entrenamientos de reflejos y una carrera como arquero.",
+      "generos": [
+        "Deportes",
+        "Simulación"
+      ],
+      "ediciones": {
+        "CleanSheet Futbol 2": []
+      }
+    },
+    "Commandos: Origins": {
+      "sinopsis": "El origen del grupo de comandos más famoso de la estrategia: cómo se conocieron Jack O’Hara y los suyos en la Segunda Guerra Mundial. Sigilo y planificación, solo o de a dos.",
+      "generos": [
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Commandos: Origins": []
+      }
+    },
+    "Concrete Genie": {
+      "sinopsis": "Ash, un chico al que molestan, le devuelve la vida a su pueblo abandonado pintando murales con un pincel mágico. Los genios que dibujás cobran vida y te ayudan.",
+      "generos": [
+        "Aventura",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Concrete Genie": []
+      }
+    },
+    "Contraband Police": {
+      "sinopsis": "Inspector de frontera en un país comunista de los años ochenta: revisás papeles, buscás contrabando escondido en los autos y perseguís a los que escapan. También podés aceptar sobornos.",
+      "generos": [
+        "Simulación",
+        "Acción"
+      ],
+      "ediciones": {
+        "Contraband Police": []
+      }
+    },
+    "Crash Team Rumble": {
+      "sinopsis": "Dos equipos de cuatro compiten por juntar y depositar más frutas Wumpa que el rival, con Crash, Coco, Cortex y compañía. Partidas rápidas, pensadas para jugar en línea.",
+      "generos": [
+        "Acción",
+        "Plataformas"
+      ],
+      "ediciones": {
+        "Crash Team Rumble": []
+      }
+    },
+    "Crysis 3 Remastered": {
+      "sinopsis": "Prophet vuelve a una Nueva York convertida en selva bajo una cúpula. Con el nanotraje te hacés invisible o te blindás, y con el arco cazás soldados y alienígenas. Versión con gráficos mejorados.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Crysis 3 Remastered": []
+      }
+    },
+    "DEAD OR ALIVE 5 Last Round": {
+      "sinopsis": "Peleas en 3D rápidas, con golpes, agarres y contraataques, en escenarios que se rompen y cambian. Es la versión más completa de esta entrega, con un elenco enorme.",
+      "generos": [
+        "Lucha"
+      ],
+      "ediciones": {
+        "DEAD OR ALIVE 5 Last Round": []
+      }
+    },
+    "DEATH NOTE Killer Within": {
+      "sinopsis": "Deducción social con el mundo de Death Note: hasta diez jugadores en dos bandos, el de Kira y el de L. Hay que descubrir quién es quién antes de que el cuaderno decida.",
+      "generos": [
+        "Estrategia"
+      ],
+      "ediciones": {
+        "DEATH NOTE Killer Within": []
+      }
+    },
+    "Deathloop": {
+      "sinopsis": "Colt está atrapado en una isla donde el día se repite. Para romper el ciclo tiene que eliminar a ocho objetivos antes de medianoche, mientras Julianna, a veces otro jugador, lo caza.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Deathloop": []
+      }
+    },
+    "Deltarune": {
+      "sinopsis": "De los creadores de Undertale: Kris y sus amigos caen en un mundo oscuro lleno de personajes insólitos. Peleás o perdonás, con humor, gran música y una historia que se va publicando por capítulos.",
+      "generos": [
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Deltarune": []
+      }
+    },
+    "Dino Crisis 2": {
+      "sinopsis": "Una ciudad entera quedó perdida en la era de los dinosaurios. Regina y Dylan van al rescate con mucha más acción que en el primer juego: tiros, combos y puntos para comprar armas.",
+      "generos": [
+        "Acción",
+        "Terror"
+      ],
+      "ediciones": {
+        "Dino Crisis 2": []
+      }
+    },
+    "Everybody's Golf": {
+      "sinopsis": "Golf simple y simpático: creás tu personaje, paseás por los campos y mejorás tus palos con el uso. Ideal para jugar relajado, solo o en línea.",
+      "generos": [
+        "Deportes",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Everybody's Golf": []
+      }
+    },
+    "Fairy Tail": {
+      "sinopsis": "Natsu, Lucy y el resto del gremio de magos vuelven para que Fairy Tail sea otra vez el número uno. Rol por turnos con hechizos vistosos, basado en el animé.",
+      "generos": [
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Fairy Tail": []
+      }
+    },
+    "FINAL FANTASY VIII Remastered": {
+      "sinopsis": "Squall, un cadete mercenario solitario, termina en medio de una guerra contra una hechicera y de una historia de amor. El clásico de 1999 con personajes redibujados y ayudas para avanzar más rápido.",
+      "generos": [
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "FINAL FANTASY VIII Remastered": []
+      }
+    },
+    "Final Fantasy XII The Zodiac Age": {
+      "sinopsis": "Vaan, un huérfano que sueña con ser pirata del cielo, se cruza con una princesa que quiere recuperar su reino. Mundo enorme y combate en tiempo real en el que programás a tu equipo.",
+      "generos": [
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Final Fantasy XII The Zodiac Age": []
+      }
+    },
+    "Five Nights at Freddy's 3": {
+      "sinopsis": "Treinta años después, la pizzería es una casa del terror temática. Quedó un solo animatrónico de verdad, pero alcanza: lo distraés con sonidos mientras arreglás sistemas que fallan.",
+      "generos": [
+        "Terror",
+        "Estrategia"
+      ],
+      "ediciones": {
+        "Five Nights at Freddy's 3": []
+      }
+    },
+    "Five Nights at Freddy's: Help Wanted": {
+      "sinopsis": "Una colección de minijuegos que te mete en los lugares de la saga: sobrevivís noches, reparás animatrónicos y recorrés conductos, siempre a punto del susto.",
+      "generos": [
+        "Terror"
+      ],
+      "ediciones": {
+        "Five Nights at Freddy's: Help Wanted": []
+      }
+    },
+    "Five Nights at Freddy's: Help Wanted 2": {
+      "sinopsis": "Empleado nuevo en Fazbear: atendés el mostrador, reparás robots y cuidás el lugar en minijuegos cada vez más inquietantes. Los animatrónicos, de cerca.",
+      "generos": [
+        "Terror",
+        "Simulación"
+      ],
+      "ediciones": {
+        "Five Nights at Freddy's: Help Wanted 2": []
+      }
+    },
+    "Ghostrunner": {
+      "sinopsis": "Parkour y katana en una torre cyberpunk. Un golpe te mata, y a tus enemigos también: corrés por las paredes, esquivás balas y reintentás al instante hasta que sale perfecto.",
+      "generos": [
+        "Acción",
+        "Plataformas"
+      ],
+      "ediciones": {
+        "Ghostrunner": []
+      }
+    },
+    "Goat Simulator": {
+      "sinopsis": "Sos una cabra suelta en un pueblo y tu misión es romper todo. Física disparatada, secretos absurdos y ningún sentido, a propósito.",
+      "generos": [
+        "Simulación",
+        "Acción"
+      ],
+      "ediciones": {
+        "Goat Simulator": []
+      }
+    },
+    "Goat Simulator Remastered": {
+      "sinopsis": "La cabra más destructiva vuelve con mejores gráficos y todos los contenidos extra del original. Lamés, embestís y volás por el aire sin ninguna explicación.",
+      "generos": [
+        "Simulación",
+        "Acción"
+      ],
+      "ediciones": {
+        "Goat Simulator Remastered": []
+      }
+    },
+    "Hazelight Collection Bundle": {
+      "sinopsis": "Un paquete con los juegos cooperativos de Hazelight, el estudio de It Takes Two. Son aventuras pensadas para jugar siempre de a dos, donde cada uno cumple un papel distinto.",
+      "generos": [
+        "Aventura",
+        "Acción"
+      ],
+      "ediciones": {
+        "Hazelight Collection Bundle": []
+      }
+    },
+    "Jak and Daxter: The Precursor Legacy": {
+      "sinopsis": "Jak y su amigo Daxter, convertido en un bicho peludo, buscan cómo devolverlo a la normalidad. Plataformas clásicas de PlayStation 2 en un mundo colorido y sin cortes.",
+      "generos": [
+        "Plataformas",
+        "Aventura",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Jak and Daxter: The Precursor Legacy": []
+      }
+    },
+    "KINGDOM HEARTS All-In-One Package": {
+      "sinopsis": "La saga de Sora, Donald y Goofy reunida en un paquete, hasta Kingdom Hearts III. Rol de acción que cruza los mundos de Disney con personajes de Final Fantasy.",
+      "generos": [
+        "Rol (RPG)",
+        "Acción",
+        "Familiar"
+      ],
+      "ediciones": {
+        "KINGDOM HEARTS All-In-One Package": []
+      }
+    },
+    "Kingdoms of Amalur: Re-Reckoning": {
+      "sinopsis": "Volvés de la muerte sin un destino escrito, lo único fuera de lugar en un mundo donde todo está predicho. Rol de fantasía con combate ágil y libertad para combinar guerrero, mago y pícaro.",
+      "generos": [
+        "Rol (RPG)",
+        "Acción"
+      ],
+      "ediciones": {
+        "Kingdoms of Amalur: Re-Reckoning": []
+      }
+    },
+    "Metro Awakening": {
+      "sinopsis": "Serdar, un médico, se interna en los túneles del metro de Moscú para buscar a su esposa. Linterna, máscara de gas y pocas balas, en una historia anterior a los otros Metro.",
+      "generos": [
+        "Shooter",
+        "Terror",
+        "Aventura"
+      ],
+      "ediciones": {
+        "Metro Awakening": []
+      }
+    },
+    "Monster Jam Showdown": {
+      "sinopsis": "Camionetas gigantes, saltos y trucos en escenarios naturales y estadios. Carreras, pruebas de estilo libre y muchos de los camiones reales del espectáculo.",
+      "generos": [
+        "Carreras",
+        "Deportes"
+      ],
+      "ediciones": {
+        "Monster Jam Showdown": []
+      }
+    },
+    "Motorslice": {
+      "sinopsis": "Parkour con motosierra en las ruinas de una construcción gigantesca. Escalás máquinas enormes para destruirlas y, entre pelea y pelea, hay tiempo para charlar.",
+      "generos": [
+        "Acción",
+        "Aventura",
+        "Plataformas"
+      ],
+      "ediciones": {
+        "Motorslice": []
+      }
+    },
+    "Outer Wilds": {
+      "sinopsis": "Explorás un sistema solar en miniatura atrapado en un bucle de 22 minutos: al final, el sol explota. Con cada viaje aprendés algo más sobre una civilización perdida. Cuanto menos sepas antes, mejor.",
+      "generos": [
+        "Aventura"
+      ],
+      "ediciones": {
+        "Outer Wilds": []
+      }
+    },
+    "Psychonauts 2": {
+      "sinopsis": "Raz, un chico acróbata con poderes psíquicos, entra literalmente en la mente de otros para ayudarlos con sus miedos. Plataformas con mucho humor y mundos muy imaginativos.",
+      "generos": [
+        "Plataformas",
+        "Aventura",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Psychonauts 2": []
+      }
+    },
+    "Ratchet & Clank": {
+      "sinopsis": "El origen del dúo, contado de nuevo: un mecánico y un robotito fugitivo salvan la galaxia con las armas más ridículas que te imagines. Acción y plataformas para todas las edades.",
+      "generos": [
+        "Acción",
+        "Plataformas",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Ratchet & Clank": []
+      }
+    },
+    "Remnant II": {
+      "sinopsis": "Disparos y jefes durísimos en mundos que se arman distinto en cada partida. Combinás clases, conseguís equipo raro y lo jugás solo o con dos amigos.",
+      "generos": [
+        "Shooter",
+        "Acción",
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Remnant II": []
+      }
+    },
+    "Remnant: From the Ashes": {
+      "sinopsis": "La humanidad casi desapareció frente a la Raíz, un mal que llegó de otra dimensión. Combate exigente con armas de fuego y escenarios que cambian, en cooperativo de hasta tres.",
+      "generos": [
+        "Shooter",
+        "Acción",
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "Remnant: From the Ashes": []
+      }
+    },
+    "Returnal": {
+      "sinopsis": "Selene se estrella en un planeta que cambia cada vez que muere, y siempre vuelve a despertar junto a su nave. Tiroteos frenéticos, lluvia de proyectiles y un misterio muy personal.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Returnal": []
+      }
+    },
+    "Rival Stars Horse Racing": {
+      "sinopsis": "Criás, entrenás y corrés caballos mientras recuperás el campo de la familia. Carreras, saltos y cabalgatas al aire libre, con animales muy realistas.",
+      "generos": [
+        "Deportes",
+        "Carreras",
+        "Simulación"
+      ],
+      "ediciones": {
+        "Rival Stars Horse Racing": []
+      }
+    },
+    "Serious Sam 4": {
+      "sinopsis": "Sam Stone contra hordas enormes de alienígenas, en una historia anterior a los juegos clásicos. Armas exageradas, chistes malos y correr hacia atrás disparando sin parar.",
+      "generos": [
+        "Shooter",
+        "Acción"
+      ],
+      "ediciones": {
+        "Serious Sam 4": []
+      }
+    },
+    "Steep": {
+      "sinopsis": "Los Alpes enteros para bajar en esquí, snowboard, parapente o traje de alas. Elegís una cumbre, te tirás y compartís las mejores bajadas con otros.",
+      "generos": [
+        "Deportes"
+      ],
+      "ediciones": {
+        "Steep": []
+      }
+    },
+    "Stranger Things": {
+      "sinopsis": "El mundo de la serie desde los ojos de Vecna: recorrés otras realidades, te metés en la mente de los personajes y preparás la venganza contra Eleven y Hawkins.",
+      "generos": [
+        "Aventura",
+        "Terror",
+        "Acción"
+      ],
+      "ediciones": {
+        "Stranger Things": []
+      }
+    },
+    "Teenage Mutant Ninja Turtles: The Cowabunga Collection": {
+      "sinopsis": "Trece clásicos de las Tortugas Ninja, de los arcades y las consolas viejas, en un solo juego. Peleas callejeras de a varios, con opciones para rebobinar y guardar.",
+      "generos": [
+        "Acción",
+        "Lucha",
+        "Familiar"
+      ],
+      "ediciones": {
+        "Teenage Mutant Ninja Turtles: The Cowabunga Collection": []
+      }
+    },
+    "The Dark Pictures Anthology: The Devil in Me": {
+      "sinopsis": "Un equipo de documentalistas llega a una réplica del hotel de un asesino serial, y alguien los está cazando. Tus decisiones definen quién sobrevive, solo o con amigos.",
+      "generos": [
+        "Terror",
+        "Aventura"
+      ],
+      "ediciones": {
+        "The Dark Pictures Anthology: The Devil in Me": []
+      }
+    },
+    "The Eternal Cylinder": {
+      "sinopsis": "Guiás a una manada de criaturas simpáticas por un planeta extrañísimo mientras un cilindro gigante aplasta todo lo que encuentra. Comen cosas raras, mutan y así consiguen nuevas habilidades.",
+      "generos": [
+        "Aventura",
+        "Acción"
+      ],
+      "ediciones": {
+        "The Eternal Cylinder": []
+      }
+    },
+    "The Walking Dead: Saints & Sinners - Tourist Edition": {
+      "sinopsis": "Sobrevivís en una Nueva Orleans inundada y llena de caminantes: buscás comida, fabricás armas y elegís en quién confiar. El combate es cuerpo a cuerpo y se siente cada golpe.",
+      "generos": [
+        "Terror",
+        "Acción",
+        "Rol (RPG)"
+      ],
+      "ediciones": {
+        "The Walking Dead: Saints & Sinners - Tourist Edition": []
+      }
+    },
+    "Trail Out": {
+      "sinopsis": "Carreras sucias donde chocar es parte del plan: autos que se desarman, conductores que salen volando y eventos de demolición. Para extrañar menos a FlatOut.",
+      "generos": [
+        "Carreras",
+        "Acción"
+      ],
+      "ediciones": {
+        "Trail Out": []
+      }
+    },
+    "Valentino Rossi: The Game": {
+      "sinopsis": "La carrera de una leyenda del motociclismo: revivís momentos de Valentino Rossi, entrenás en su academia y corrés la temporada 2016 de MotoGP.",
+      "generos": [
+        "Carreras",
+        "Deportes"
+      ],
+      "ediciones": {
+        "Valentino Rossi: The Game": []
+      }
+    },
+    "WARRIORS OROCHI 4 Ultimate": {
+      "sinopsis": "Héroes de Dynasty Warriors y Samurai Warriors, mezclados con dioses de la mitología, contra ejércitos enteros. Un elenco gigantesco para armar equipos de tres, en su versión ampliada.",
+      "generos": [
+        "Acción"
+      ],
+      "ediciones": {
+        "WARRIORS OROCHI 4 Ultimate": []
+      }
+    },
+    "We Happy Few": {
+      "sinopsis": "Inglaterra, años sesenta: todos toman una pastilla para estar felices y olvidar. Vos dejaste de tomarla, y si se nota te persiguen. Supervivencia y sigilo en una ciudad de sonrisas falsas.",
+      "generos": [
+        "Aventura",
+        "Acción"
+      ],
+      "ediciones": {
+        "We Happy Few": []
       }
     }
   }
