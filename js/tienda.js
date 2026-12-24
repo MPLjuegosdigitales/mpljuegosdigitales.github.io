@@ -79,6 +79,9 @@
   // "precio_normal": la etiqueta de la promo en un juego que hoy sale menos que su oferta. Es el precio normal: puede demorar.
   function conOferta(j) { return !!j._o && !j._o.precio_normal; }
   function tieneDemora(j) { return !!j.demora && !conOferta(j) && !preventaDe(j); }
+  // "Necesita casco VR" (etiqueta que pone el bot): se aclara en la ficha y en el WhatsApp.
+  var CASCO = 'Necesita casco VR';
+  function pideCasco(j) { return (j.etiquetas || []).indexOf(CASCO) >= 0; }
   function avisoDemora(que) { return 'La entrega de este ' + que + ' demora más' + (demoraLarga ? ': puede tardar ' + demoraLarga : '') + '.'; }
   function mensajeDemora() { return ' Ya vi que la entrega demora más' + (demoraLarga ? ' (' + demoraLarga + ')' : '') + '.'; }
 
@@ -557,7 +560,7 @@
 
   function mensajeJuego(j) {
     return 'Quiero pedir ' + j.nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) +
-      (tieneDemora(j) ? mensajeDemora() : '') + referencia(j);
+      (pideCasco(j) ? ' Ya vi que necesita casco de realidad virtual.' : '') + (tieneDemora(j) ? mensajeDemora() : '') + referencia(j);
   }
 
   // Última línea del pedido, para saber de dónde sale el precio: "Ref. O7" (oferta del Issue #7), "Ref. S" (copia de
@@ -763,6 +766,7 @@
         return '<dt>' + d[0] + '</dt><dd>' + escapar(d[1]) + '</dd>';
       }).join('') + '</dl>' : '') +
       '<p class="precio' + (j._o ? ' en-oferta' : '') + '">' + cartelPrecio(j) + '</p>' +
+      (pideCasco(j) ? '<p class="ficha-nota">Para jugarlo necesitás un casco de realidad virtual de PlayStation (no viene incluido).</p>' : '') +
       (tieneDemora(j) ? '<p class="ficha-nota">' + escapar(avisoDemora('juego')) + '</p>' : '') +
       '<button class="boton-pedir" type="button" data-pedir-ficha>' + ICONO_WA + 'Pedir</button>' +
       botonAgregarJuego(j);
@@ -909,7 +913,7 @@
     var ed = edicionesDestacado[+b.getAttribute('data-destacado')], j = ed.juego;
     var nombre = ed.cfg.en_el_mensaje || j.nombre;
     abrirHoja('Quiero ' + (ed.preventa ? 'reservar ' : 'pedir ') + nombre + ' para ' + j.consola + ', cuenta primaria. ' + textoPrecio(j) +
-      (tieneDemora(j) ? mensajeDemora() : '') + referencia(j),
+      (pideCasco(j) ? ' Ya vi que necesita casco de realidad virtual.' : '') + (tieneDemora(j) ? mensajeDemora() : '') + referencia(j),
       nombre + ' · ' + j.consola + ' · ' + pesos(j._precio));
   });
 
@@ -978,6 +982,7 @@
     if (esRetro(j)) notas.push(RETRO);
     if (pre) notas.push('reserva' + (pre.fecha ? ', sale el ' + pre.fecha : ''));
     if ((j.etiquetas || []).indexOf('Solo DLC') >= 0) notas.push('Solo DLC');
+    if (pideCasco(j)) notas.push('necesita casco VR');
     if (tieneDemora(j)) notas.push(P.DEMORA);
     return notas;
   }
