@@ -54,6 +54,7 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - `precio_normal: true` (en una entrada de `ofertas`): el juego está en la promoción pero hoy sale menos que su oferta. Lleva
   la etiqueta, la fecha y su precio de hoy, sin tachado ni Ref.; si tiene `demora`, se avisa.
 - `audio_oferta: true`: el audio es el de las cuentas de la oferta; cuando vence, la ficha deja de mostrarlo.
+- Etiqueta "Necesita casco VR" (la pone el bot): va en la tarjeta, la ficha lo explica y el WhatsApp lo dice.
 - `demora: true` (en un juego o en un plan de PS Plus): no tiene entrega inmediata. La ficha, el plan y el destacado dicen
   "La entrega de este juego demora más: puede tardar hasta 24 horas." y el WhatsApp, "Ya vi que la entrega demora más
   (hasta 24 horas)."; en un pedido de varios, "(demora más)" en esa línea y una sola aclaración al final. El tiempo es
