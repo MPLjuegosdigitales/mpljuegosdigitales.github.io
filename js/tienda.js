@@ -76,7 +76,9 @@
   // Juegos y planes sin entrega inmediata ("demora": true). Cuánto, en "demora_sin_stock" de catalog.json. Con el precio
   // de una oferta o de una copia nuestra no va, y en una preventa tampoco (ya dice cuándo sale).
   var demoraLarga = '';
-  function tieneDemora(j) { return !!j.demora && !j._o && !preventaDe(j); }
+  // "precio_normal": la etiqueta de la promo en un juego que hoy sale menos que su oferta. Es el precio normal: puede demorar.
+  function conOferta(j) { return !!j._o && !j._o.precio_normal; }
+  function tieneDemora(j) { return !!j.demora && !conOferta(j) && !preventaDe(j); }
   function avisoDemora(que) { return 'La entrega de este ' + que + ' demora más' + (demoraLarga ? ': puede tardar ' + demoraLarga : '') + '.'; }
   function mensajeDemora() { return ' Ya vi que la entrega demora más' + (demoraLarga ? ' (' + demoraLarga + ')' : '') + '.'; }
 
@@ -260,7 +262,7 @@
   var RETRO = 'Versión PS4';
   function sinRetro(j) { return (j.etiquetas || []).filter(function (e) { return e !== RETRO; }); }
   function claveOferta(j) {
-    return [buscador.normalizar(j.nombre), sinRetro(j).join('|'), j._o.contado, j._o.promo, j._o.hasta].join('#');
+    return [buscador.normalizar(j.nombre), sinRetro(j).join('|'), j._o.contado, j._o.promo, j._o.hasta, tieneDemora(j)].join('#');
   }
   function juntarConsolas(base) {
     var grupos = {}, hechos = {};
@@ -280,6 +282,7 @@
       u.ps5_es_ps4 = retro;
       u._ps4 = a; u._ps5 = b;          // para el pedido: se agrega el de la consola que se elija
       u._o = { promo: a._o.promo, contado: a._o.contado, hasta: a._o.hasta,
+               precio_normal: a._o.precio_normal && b._o.precio_normal,
                anterior: Math.min(a._o.anterior || 0, b._o.anterior || 0),
                ref: [a._o.ref, b._o.ref].filter(function (r, i, l) { return r && l.indexOf(r) === i; }).join('/') };
       u._precio = u._o.contado;
@@ -572,7 +575,7 @@
 
   function pedir(j) {
     abrirHoja(mensajeJuego(j), j.nombre + ' · ' + j.consola + ' · ' + pesos(j._precio) +
-      (j._o ? ' · oferta hasta el ' + diaMes(j._o.hasta) : tieneDemora(j) ? ' · la entrega demora más' : ''));
+      (j._o ? ' · oferta hasta el ' + diaMes(j._o.hasta) : '') + (tieneDemora(j) ? ' · la entrega demora más' : ''));
   }
 
   grilla.addEventListener('click', function (e) {
@@ -744,7 +747,7 @@
   function abrirFicha(j) {
     fichaJuego = j;
     // "audio_oferta": el idioma es el de las cuentas de la oferta; vencida, no se sabe y no se muestra.
-    var datos = [['Audio', j.audio_oferta && !j._o ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
+    var datos = [['Audio', j.audio_oferta && !conOferta(j) ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
     var etiquetas = '<span class="etiqueta consola">' + escapar(j.consola) + '</span>' +
       (j._o ? etiquetaOferta(j._o) : '') +
       etiquetasDe(j).map(function (e) { return '<span class="etiqueta">' + escapar(e) + '</span>'; }).join('');
