@@ -49,6 +49,13 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Precios y ofertas los calcula el bot; la web solo elige, en el momento y con la hora de Argentina, la oferta
   vigente más barata de `ofertas` y, cuando vencen todas, vuelve a `contado`. Sin cuotas mientras
   `catalog.json` traiga `mostrar_cuotas: false`.
+- `luego` (`{desde, contado}`, en un juego o un plan de PS Plus): a esa hora su precio normal pasa solo a ese contado, y también el tachado de
+  sus ofertas. Lo pone el bot cuando ya se sabe que el precio va a cambiar.
+- `demora: true` (en un juego o en un plan de PS Plus): no tiene entrega inmediata. La ficha, el plan y el destacado dicen
+  "La entrega de este juego demora más: puede tardar hasta 6 horas." y el WhatsApp, "Ya vi que la entrega demora más
+  (hasta 6 horas)."; en un pedido de varios, "(demora más)" en esa línea y una sola aclaración al final. El tiempo es
+  `demora_sin_stock` de config.json de mpl-precios (llega en catalog.json). Con una oferta o una preventa no va.
+- Un juego que hoy no podemos vender no está en catalog.json: vuelve solo, con su carátula (las de `img/j/` no se borran).
 - Para ver la web en el celular sin publicar: `python -m http.server 8765 --bind 0.0.0.0` en la carpeta y abrir
   `http://<IP de la compu>:8765` (misma red).
 
@@ -92,7 +99,7 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Fotos de la ficha (capturas.json, lo escribe el bot): tira con la carátula primero y después las fotos, un punto
   por cada una (nada de "1 / 6"); tocar una la abre a pantalla completa; una foto que no carga se saca sin dejar
   hueco. Populares hasta 5 fotos, el resto hasta 3; sin fotos, solo la carátula. Salen de Steam o la PS Store; las
-  de Argentina Play solo llenan huecos, revisadas una por una (sin logos, marcas de agua ni textos de tienda), y se
+  propias solo llenan huecos, revisadas una por una (sin logos, marcas de agua ni textos de tienda), y se
   guardan en `img/f/` con nombre neutro (las sube el bot; no tocarlas a mano). Se bajan solo al abrir la ficha.
   El repo no puede pasar de 600 MB.
 - Peso en la ficha: el de la ficha o el de `pesos.json`; el estimado se ve "~X GB (aproximado)". Cada entrada de

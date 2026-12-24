@@ -664,6 +664,7 @@ main.en-psplus > :not(.psplus) { display: none !important; }
 .plan-precio .rotulo { display: block; font-size: 13px; font-weight: 600; }
 .plan-precio .contado { display: block; margin-top: 2px; font: 800 40px/.95 var(--cartel); font-variant-numeric: tabular-nums; }
 .plan-precio .cuotas { display: block; margin-top: 4px; font: 600 17px/1.1 var(--cartel); }
+.plan-precio .plan-demora { display: block; margin-top: 6px; font-size: 14px; line-height: 1.35; }
 .plan-precio .ahorro { display: block; margin-top: 6px; font-size: 14px; font-weight: 800; }
 .plan .boton-pedir {
   min-height: 48px; margin-top: 12px; font-size: 16px;
