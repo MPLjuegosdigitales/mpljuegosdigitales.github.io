@@ -29,13 +29,12 @@
   var GUARDADO = 'mpl-pedido';
   var VERSION = 1;
   var GUARDADOS_MAXIMO = 24;      // lo guardado que ya no existe no cuenta para el tope, pero tampoco se acumula
-  // "Cuenta primaria" se dice solo de los juegos de estas consolas. Cualquier otra (PS3) queda afuera de esa frase.
-  var CON_CUENTA_PRIMARIA = ['PS4', 'PS5'];
-  var PLANES = /^[a-z0-9_-]{1,24}$/, MESES = /^(1|3|12)$/, CONSOLA = /^PS[0-9]$/;
+  var PLANES = /^[a-z0-9_-]{1,24}$/, MESES = /^(1|3|12)$/, CONSOLA = /^PS[45]$/;
 
   function texto(v, largo) { return typeof v === 'string' && v.trim() && v.length <= largo ? v.trim() : ''; }
 
-  // Lo guardado, ya revisado: cualquier cosa rara (otra versión, datos rotos, alguien que lo tocó a mano) se descarta.
+  // Lo guardado, ya revisado: cualquier cosa rara (otra versión, datos rotos, alguien que lo tocó a mano) o de una
+  // consola que no vendemos se descarta, sin perder el resto.
   // Un juego: {n: nombre, c: consola, v4: true si es la "Versión PS4"}. PS Plus: {p: plan, m: meses, c: consola}.
   function limpiar(items) {
     var salida = [];
@@ -91,16 +90,10 @@
     return resueltos.reduce(function (suma, r) { return suma + r.precio; }, 0);
   }
 
-  // Última línea. "Cuenta primaria" vale solo para los juegos de PS4 y PS5: si en el pedido hay juegos de otra
-  // consola, la frase nombra a cuáles se refiere; sin ningún juego de PS4 o PS5, no se dice.
+  // Última línea. "Cuenta primaria" vale solo para los juegos: con solo PS Plus no se dice.
   function pie(resueltos) {
-    var juegos = resueltos.filter(function (r) { return r.tipo === 'juego'; });
-    var consolas = CON_CUENTA_PRIMARIA.filter(function (c) {
-      return juegos.some(function (r) { return r.consola === c; });
-    });
-    var otros = juegos.filter(function (r) { return CON_CUENTA_PRIMARIA.indexOf(r.consola) < 0; }).length;
-    if (!consolas.length) return 'Efectivo o transferencia.';
-    return (otros ? 'Juegos de ' + consolas.join(' y ') : 'Juegos') + ' en cuenta primaria. Efectivo o transferencia.';
+    var hayJuegos = resueltos.some(function (r) { return r.tipo === 'juego'; });
+    return (hayJuegos ? 'Juegos en cuenta primaria. ' : '') + 'Efectivo o transferencia.';
   }
 
   // El mensaje sin el saludo ("¡Hola Mateo! " lo agrega la hoja de contactos).
@@ -134,7 +127,7 @@
   }
 
   var api = {
-    TOPE: TOPE, LARGO_MAXIMO_LINK: LARGO_MAXIMO_LINK, CON_CUENTA_PRIMARIA: CON_CUENTA_PRIMARIA,
+    TOPE: TOPE, LARGO_MAXIMO_LINK: LARGO_MAXIMO_LINK,
     leer: leer, guardar: guardar, limpiar: limpiar, id: id,
     linea: linea, total: total, pie: pie, mensaje: mensaje, largoLink: largoLink, cambios: cambios
   };
