@@ -5,7 +5,7 @@
     "respuesta: un texto, o una lista de partes en orden. Cada parte es un párrafo (texto), una lista con viñetas",
     "({\"lista\": [...]}) o pasos numerados ({\"pasos\": [...]}). Las preguntas se ven en este mismo orden.",
     "Los nombres de los menús de la consola van exactos, entre comillas (“Configuración”).",
-    "Reemplazos: {demora} = demora_entrega, {horarios} = horarios_atencion y {presencial} = atencion_presencial, los tres",
+    "Reemplazos: {demora} = demora_entrega, {demora_larga} = demora_sin_stock, {horarios} = horarios_atencion y {presencial} = atencion_presencial, los cuatro",
     "de config.json de mpl-precios (llegan en catalog.json). Si cambian ahí, cambian solos acá y en el pie. Una pregunta",
     "que usa un dato que no llegó no se muestra.",
     "PENDIENTE marca lo que falta definir. Nunca pasar a \"confirmada\" una respuesta que diga PENDIENTE: primero se",
@@ -66,7 +66,7 @@
     {
       "pregunta": "¿Cuánto tarda la entrega?",
       "estado": "confirmada",
-      "respuesta": "En general, {demora}, según la demanda."
+      "respuesta": "En general, {demora}, según la demanda. Algunos juegos pueden tardar {demora_larga}; en ese caso, la ficha lo avisa."
     },
     {
       "pregunta": "¿Cómo puedo pagar?",

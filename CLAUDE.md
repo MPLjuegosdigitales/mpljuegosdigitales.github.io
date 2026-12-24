@@ -87,7 +87,7 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Nada de decoraciones ni motivos que no se hayan pedido. Todo lo tocable de al menos 44 px de alto.
 - Preguntas frecuentes: al final de la portada (después de la lista o de PS Plus), desplegables, en el orden de
   `preguntas.json`; en la web se ven solo las de estado "confirmada" (las "a confirmar" son borradores, con PENDIENTE
-  o PROPUESTA). {demora}, {horarios} y {presencial} salen de config.json de mpl-precios (llegan en catalog.json),
+  o PROPUESTA). {demora}, {demora_larga}, {horarios} y {presencial} salen de config.json de mpl-precios (llegan en catalog.json),
   igual que los del pie: si cambian ahí, cambian solos en los dos lugares. Nunca inventar condiciones (garantía,
   devoluciones, cambio de consola, pedidos fuera de horario): quedan "a confirmar" hasta que las definan los socios.
 - Pie: horarios de atención, tiempo de entrega, atención presencial, botón Consultar (el mismo menú de Mateo y Luca)

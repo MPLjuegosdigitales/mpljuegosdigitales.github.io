@@ -14,7 +14,7 @@
     });
   }
 
-  // "{demora}", "{horarios}" y "{presencial}" por su valor; si alguno falta, null (esa pregunta o línea no se muestra).
+  // "{demora}", "{demora_larga}", "{horarios}" y "{presencial}" por su valor; si alguno falta, null (esa pregunta o línea no se muestra).
   function reemplazar(texto, datos) {
     var falta = false;
     var listo = String(texto).replace(/\{(\w+)\}/g, function (todo, clave) {
@@ -25,7 +25,7 @@
   }
 
   function pintarPie(datos) {
-    [['pie-horarios', '{horarios}'], ['pie-entrega', 'En general, {demora}, según la demanda.'],
+    [['pie-horarios', '{horarios}'], ['pie-entrega', 'En general, {demora}, según la demanda. Algunos juegos pueden tardar {demora_larga}; en ese caso, la ficha lo avisa.'],
      ['pie-presencial', '{presencial}']].forEach(function (d) {
       var dd = document.getElementById(d[0]), texto = reemplazar(d[1], datos);
       if (!dd) return;
@@ -70,7 +70,7 @@
 
   document.addEventListener('mpl:catalogo', function (e) {
     var c = e.detail || {};
-    var datos = { demora: c.demora_entrega, horarios: c.horarios_atencion, presencial: c.atencion_presencial };
+    var datos = { demora: c.demora_entrega, demora_larga: c.demora_sin_stock, horarios: c.horarios_atencion, presencial: c.atencion_presencial };
     pintarPie(datos);
     preguntas.then(function (contenido) { pintarPreguntas(contenido, datos); });
   });
