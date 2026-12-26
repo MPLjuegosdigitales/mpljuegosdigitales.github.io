@@ -60,7 +60,15 @@
       if (e.animationName === 'aparecer' && e.target.classList.contains('entrando')) e.target.classList.remove('entrando');
     });
     if (grilla) {
+      // Al volver de un juego, la lista está como se la dejó: nada vuelve a aparecer.
+      var volvio = false;
+      document.addEventListener('mpl:volvio', function () {
+        volvio = true;
+        grilla.querySelectorAll('.por-entrar').forEach(function (el) { ojo.unobserve(el); el.classList.remove('por-entrar'); });
+        setTimeout(function () { volvio = false; }, 0);
+      });
       new MutationObserver(function (cambios) {
+        if (volvio) return;
         cambios.forEach(function (c) {
           c.addedNodes.forEach(function (li) {
             if (li.nodeType === 1 && li.classList.contains('juego') && !li.classList.contains('cargando')) esperar(li);

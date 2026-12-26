@@ -436,6 +436,7 @@
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     if (!lugar || lugar.url !== direccionPortada() || !(volvio || (nav && /^(back_forward|reload)$/.test(nav.type)))) return;
     while (mostrados < lugar.mostrados && mostrados < lista.length) pintar(false);
+    document.dispatchEvent(new CustomEvent('mpl:volvio'));      // la lista ya se vio: no vuelve a aparecer de a una
     window.scrollTo(0, lugar.y || 0);
   }
   if (enPortada) window.addEventListener('pagehide', guardarLugar);
