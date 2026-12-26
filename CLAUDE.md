@@ -63,6 +63,30 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
 - Para ver la web en el celular sin publicar: `python -m http.server 8765 --bind 0.0.0.0` en la carpeta y abrir
   `http://<IP de la compu>:8765` (misma red).
 
+## Páginas que se arman solas (`herramientas/armar.py`)
+
+- `/juegos/<nombre>/` (una por juego, con PS4 y PS5 juntos; `#ps4` o `#ps5` abre esa consola), `/juegos/`, `/ps5/`,
+  `/ps4/`, `/ps-plus/`, `404.html`, `sitemap.xml`, `img/v/` (la imagen al compartir un link) y
+  `herramientas/conocidos.json`: **no se editan a mano**. Las arma GitHub (`.github/workflows/paginas.yml`) cada vez que
+  el bot sube el catálogo y una vez por día; para verlas antes, `python3 herramientas/armar.py`.
+- El encabezado, el buscador, el pie, el menú y las hojas de esas páginas salen de `index.html`: un cambio ahí llega
+  solo a todas. Por eso `index.html` usa rutas desde la raíz (`/css/…`, `/js/…`).
+- `js/tienda.js` corre en todas: `<body data-pagina>` dice cuál es ("juego", "lista" o "psplus"; sin nada, la portada).
+  El precio escrito en la página es el del día en que se armó; al abrirla se pone al día con catalog.json.
+- La dirección de un juego sale de su nombre (`slug` en `js/enlaces.js` y en `armar.py`: **la misma regla en los dos**).
+  Si cambia el nombre en el catálogo, cambia la dirección y Google empieza de cero con ese juego: evitarlo.
+- Un juego que sale del catálogo conserva su página ("Hoy no está en el catálogo", con Consultar) y sale del mapa del
+  sitio; cuando vuelve, sigue en la misma dirección.
+- Nada inventado tampoco para Google: los datos estructurados llevan solo precio, disponibilidad y descripción
+  nuestros; nunca estrellas ni reseñas que no estén en la página.
+- La portada anota lo elegido en la dirección (`/?ver=ps5&genero=Terror`, `/?buscar=gta`, `/?ver=ofertas`): sirve para
+  compartir una lista filtrada, y al volver de un juego la lista está donde se la dejó.
+
+## Movimiento (`js/movimiento.js` y "Movimiento" en css/tienda.css, pedido de Mateo del 26/12)
+
+- Solo `transform` y `opacity`, menos de medio segundo, y nada que haga falta para comprar: si falla, la página anda
+  igual. Con "reducir movimiento" no se mueve nada.
+
 ## Diseño
 
 - Prioridad: celular (360-430 px de ancho) primero; después tablet y compu.
@@ -90,8 +114,8 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   o PROPUESTA). {demora}, {demora_larga}, {horarios} y {presencial} salen de config.json de mpl-precios (llegan en catalog.json),
   igual que los del pie: si cambian ahí, cambian solos en los dos lugares. Nunca inventar condiciones (garantía,
   devoluciones, cambio de consola, pedidos fuera de horario): quedan "a confirmar" hasta que las definan los socios.
-- Pie: horarios de atención, tiempo de entrega, atención presencial, botón Consultar (el mismo menú de Mateo y Luca)
-  e Instagram.
+- Pie: horarios de atención, tiempo de entrega, atención presencial, botón Consultar (el mismo menú de Mateo y Luca),
+  las listas (`/ps5/`, `/ps4/`, `/ps-plus/`, `/juegos/`) e Instagram.
 - No prometer "con o sin internet": depende del juego (lo explica la pregunta frecuente).
 - Las respuestas pueden tener párrafos, listas (`{"lista": [...]}`) y pasos numerados (`{"pasos": [...]}`). Los nombres
   de los menús de la consola van exactos y entre comillas. Los pasos publicados (usuario descargador, candado) son de
@@ -100,11 +124,11 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   `generos.json` y cuántos juegos hay de cada uno. Se combina con Todos, PS4, PS5, Ofertas y la búsqueda; elegir un
   género en Populares pasa a Todos. El buscador entiende los géneros ("terror", "rpg", "metroid": palabras de
   `"buscar"` en generos.json y sinonimos.json). Los juegos sin género siguen en Todos y en la búsqueda.
-- Fotos de la ficha (capturas.json, lo escribe el bot): tira con la carátula primero y después las fotos, un punto
+- Fotos de la página del juego (capturas.json, lo escribe el bot): la carátula arriba y las fotos en una tira, un punto
   por cada una (nada de "1 / 6"); tocar una la abre a pantalla completa; una foto que no carga se saca sin dejar
   hueco. Populares hasta 5 fotos, el resto hasta 3; sin fotos, solo la carátula. Salen de Steam o la PS Store; las
   propias solo llenan huecos, revisadas una por una (sin logos, marcas de agua ni textos de tienda), y se
-  guardan en `img/f/` con nombre neutro (las sube el bot; no tocarlas a mano). Se bajan solo al abrir la ficha.
+  guardan en `img/f/` con nombre neutro (las sube el bot; no tocarlas a mano). Se bajan recién al bajar hasta ellas.
   El repo no puede pasar de 600 MB.
 - Peso en la ficha: el de la ficha o el de `pesos.json`; el estimado se ve "~X GB (aproximado)". Cada entrada de
   pesos.json lleva su fuente (PS Store, editorial, PlayStation Blog o, si es estimado, la página en que se basa);
@@ -136,10 +160,10 @@ Organización MPLjuegosdigitales; trabajan dos socios: @MateoCipres y @LucaAlons
   destacado dice "Ya disponible" con `texto_disponible` de destacado.json, el botón pasa a "Pedir" y los mensajes
   de WhatsApp no dicen "reservar" ni "reserva".
 - Navegación: menú ☰ al lado del buscador, en la misma fila (la barra fija no crece; en pantallas de menos de 390 px
-  el buscador dice solo "Buscá tu juego"). Abre una lista desde abajo con Tu pedido, PS Plus, Preguntas frecuentes,
+  el buscador dice solo "Buscá tu juego"). Abre una lista desde abajo con Tu pedido, Todos los juegos, PS Plus, Preguntas frecuentes,
   Horarios y atención y Consultar (`js/menu.js`). **Toda sección nueva se suma a ese menú, nunca a la barra fija.**
   La barra "Tu pedido" es lo único fijo abajo: se ve solo con algo agregado, la página le deja el lugar libre
-  (`body.con-pedido`) y el menú, la ficha y las hojas se abren por encima.
+  (`body.con-pedido`) y el menú y las hojas se abren por encima.
 - PS Plus: botón "PS Plus" al final de la fila de filtros; elegido, la sección de planes reemplaza a la lista
   (buscando, vuelve la lista). También se abre con un link a `#ps-plus`. Los textos (para quién es, qué incluye)
   se cambian en `psplus.json`; los precios los pone el bot en catalog.json (`ps_plus`). Si falta un precio, no se

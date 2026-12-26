@@ -64,7 +64,8 @@
     seccion.hidden = false;
   }
 
-  var preguntas = fetch('preguntas.json', { cache: 'no-cache' })
+  // Sin la sección (las páginas de cada juego y las listas), solo se completan los datos del pie.
+  var preguntas = !seccion ? null : fetch('/preguntas.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .catch(function () { return null; });
 
@@ -72,6 +73,6 @@
     var c = e.detail || {};
     var datos = { demora: c.demora_entrega, demora_larga: c.demora_sin_stock, horarios: c.horarios_atencion, presencial: c.atencion_presencial };
     pintarPie(datos);
-    preguntas.then(function (contenido) { pintarPreguntas(contenido, datos); });
+    if (preguntas) preguntas.then(function (contenido) { pintarPreguntas(contenido, datos); });
   });
 })();

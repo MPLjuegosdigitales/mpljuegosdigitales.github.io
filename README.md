@@ -17,6 +17,10 @@ git clone https://github.com/MPLjuegosdigitales/mpl-precios.git
 3. Subí la rama y abrí un PR a main (`gh pr create`). El otro lo revisa antes de unirlo.
 4. Nadie sube directo a main (solo el bot). `catalog.json` e `img/j/` no se editan a mano.
 
+5. Las páginas de los juegos (`juegos/`, `ps4/`, `ps5/`, `ps-plus/`, `sitemap.xml`) se arman solas con el catálogo
+   (`herramientas/armar.py`, lo corre GitHub): no se editan a mano. Para armarlas al instante: Actions → "Armar las
+   páginas de los juegos" → Run workflow.
+
 Las reglas completas están en `CLAUDE.md` (las lee también Claude Code).
 
 ## Reseñas de Google: cómo agregar una (1 minuto)

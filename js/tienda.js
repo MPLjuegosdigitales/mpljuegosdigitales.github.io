@@ -1,5 +1,11 @@
 /* Tienda: carga catalog.json, arma la grilla, busca, filtra, ordena y abre WhatsApp con el pedido escrito.
  * Sin librerías. El catálogo lo publica el bot de mpl-precios todos los días: no editarlo a mano.
+ *
+ * La usan la portada y las páginas que arma herramientas/armar.py, que dicen cuál son en <body data-pagina>:
+ *   "juego"  la página de un juego (/juegos/gta-5-grand-theft-auto-v/; el juego, en data-juego)
+ *   "lista"  /juegos/, /ps5/ y /ps4/
+ *   "psplus" /ps-plus/
+ * Esas páginas ya traen todo escrito; acá solo se ponen al día los precios y funcionan los botones y el pedido.
  */
 (function () {
   'use strict';
@@ -11,10 +17,14 @@
 
   var ICONO_FLECHA = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.3 5.3 7.9 6.7l5.3 5.3-5.3 5.3 1.4 1.4 6.7-6.7z"/></svg>';
 
-  var $ = function (id) { return document.getElementById(id); };
+  var cuerpo = document.body, pagina = cuerpo.getAttribute('data-pagina') || 'portada', enPortada = pagina === 'portada';
+  // Lo que solo está en la portada (la grilla, los filtros) en las otras páginas es este elemento suelto: no se ve ni
+  // hace nada.
+  var nada = document.createElement('div');
+  var $ = function (id) { return document.getElementById(id) || nada; };
   var grilla = $('grilla'), conteo = $('conteo'), cargarMas = $('cargar-mas');
   var sinResultados = $('sin-resultados'), errorCaja = $('error');
-  var busqueda = $('busqueda'), limpiar = document.querySelector('.limpiar'), orden = $('orden');
+  var busqueda = $('busqueda'), limpiar = document.querySelector('.limpiar') || nada, orden = $('orden');
   var botonesConsola = document.querySelectorAll('[data-consola]');
 
   var todos = [], juegos = [], buscador = null, lista = [], mostrados = 0, sinonimos = {}, sagas = {}, generos = {};
@@ -114,6 +124,7 @@
         refrescarOfertas();
         if (estado.consola === 'ofertas' && !hayOfertas()) elegirConsola(juegos.some(function (j) { return j.popular; }) ? 'populares' : '');
         pintar(true);
+        pintarPagina();
         if (destacadoCfg !== undefined) pintarDestacado(destacadoCfg);
         sincronizarPedido(false);          // el total de "Tu pedido" y el aviso de que terminó la oferta
       }, proxima - t + 1000);
@@ -316,19 +327,20 @@
         return '<span class="etiqueta">' + escapar(e) + '</span>';
       }).join('');
     var tapa = j.imagen
-      ? '<img src="' + escapar(j.imagen) + '" alt="" width="480" height="605" loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" onerror="this.parentNode.classList.add(\'falta\');this.remove()">'
+      ? '<img src="/' + escapar(j.imagen) + '" alt="" width="480" height="605" loading="lazy" decoding="async" onload="this.classList.add(\'lista\')" onerror="this.parentNode.classList.add(\'falta\');this.remove()">'
       : '';
-    // La tapa y el nombre abren la ficha del juego.
+    // La tapa y el nombre llevan a la página del juego (js/enlaces.js).
+    var ruta = escapar(window.MPLEnlaces.ruta(j.nombre, j.consola));
     return '<li class="juego">' +
-      '<button class="tapa' + (j.imagen ? '' : ' falta') + '" type="button" data-ficha="' + indice + '" aria-label="Ver detalles de ' + escapar(j.nombre) + '">' +
-        '<span class="sin-tapa" aria-hidden="true">' + escapar(j.nombre) + '</span>' + tapa +
-      '</button>' +
+      '<a class="tapa' + (j.imagen ? '' : ' falta') + '" href="' + ruta + '" tabindex="-1" aria-hidden="true">' +
+        '<span class="sin-tapa">' + escapar(j.nombre) + '</span>' + tapa +
+      '</a>' +
       '<div class="datos">' +
         '<div class="etiquetas">' + etiquetas + '</div>' +
-        '<h3 class="titulo-juego"><button class="abrir-ficha" type="button" data-ficha="' + indice + '">' +
+        '<h3 class="titulo-juego"><a class="abrir-ficha" href="' + ruta + '">' +
           '<span class="nombre">' + escapar(j.nombre) + '</span>' +
           '<span class="ver-detalles">Ver detalles' + ICONO_FLECHA + '</span>' +
-        '</button></h3>' +
+        '</a></h3>' +
         '<p class="precio' + (j._o ? ' en-oferta' : '') + '">' + cartelPrecio(j) + '</p>' +
         '<button class="boton-pedir" type="button" data-pedir="' + indice + '">' + ICONO_WA + 'Pedir</button>' +
         botonAgregarJuego(j) +
@@ -337,6 +349,7 @@
   }
 
   function pintar(desdeCero) {
+    if (!enPortada) return;
     // PS Plus elegido y sin buscar: se ve la sección de planes en vez de la lista. Buscando, se busca en los juegos.
     var enPsPlus = estado.consola === 'psplus' && !estado.texto;
     contenido.classList.toggle('en-psplus', enPsPlus);
@@ -368,7 +381,74 @@
       (estado.genero ? ' de ' + estado.genero : '') +
       (consolaElegida() ? (estado.genero ? ' para ' : ' de ') + consolaElegida() : '');
     pintarBotonGenero();
+    if (desdeCero) anotarDireccion();
   }
+
+  // ---------- La portada recuerda dónde estabas ----------
+  // Lo elegido queda en la dirección ("/?ver=ps5&genero=Terror", "/?buscar=gta"): se puede compartir y, al volver de
+  // la página de un juego, la lista está como la dejaste, en el mismo lugar. Google toma siempre "/" (canonical).
+  var VER = { ofertas: 'ofertas', '': 'todos', PS5: 'ps5', PS4: 'ps4' }, GUARDADO_PORTADA = 'mpl-portada', VOLVER = 'mpl-volver';
+  var portadaLista = false;          // recién con la lista armada se anota la dirección
+
+  function direccionPortada() {
+    var q = [];
+    if (estado.texto) q.push('buscar=' + encodeURIComponent(estado.texto));
+    if (VER[estado.consola]) q.push('ver=' + VER[estado.consola]);
+    if (estado.genero) q.push('genero=' + encodeURIComponent(estado.genero));
+    if (estado.orden !== 'auto') q.push('orden=' + estado.orden);
+    return '/' + (q.length ? '?' + q.join('&') : '') + (estado.consola === 'psplus' ? '#ps-plus' : '');
+  }
+  function anotarDireccion() {
+    if (!portadaLista) return;
+    try { history.replaceState(history.state, '', direccionPortada()); } catch (e) { /* Safari limita cuántas veces: no pasa nada */ }
+  }
+  function leerDireccion() {
+    var q = {};
+    location.search.slice(1).split('&').forEach(function (par) {
+      var i = par.indexOf('=');
+      if (i > 0) try { q[par.slice(0, i)] = decodeURIComponent(par.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* mal escrita: se ignora */ }
+    });
+    if (q.buscar) {
+      busqueda.value = q.buscar.slice(0, 80);
+      estado.texto = busqueda.value.trim();
+      limpiar.hidden = !estado.texto;
+    }
+    Object.keys(VER).forEach(function (c) { if (q.ver === VER[c] && (c !== 'ofertas' || hayOfertas())) elegirConsola(c); });
+    if (q.genero && listaGeneros().indexOf(q.genero) >= 0) {
+      estado.genero = q.genero;
+      if (estado.consola === 'populares') elegirConsola('');
+    }
+    if (/^(nombre|menor|mayor)$/.test(q.orden || '')) estado.orden = q.orden;
+  }
+  function guardarLugar() {
+    try {
+      sessionStorage.setItem(GUARDADO_PORTADA, JSON.stringify({ url: direccionPortada(), mostrados: mostrados, y: Math.round(window.pageYOffset) }));
+    } catch (e) { /* sin almacenamiento: se vuelve al principio */ }
+  }
+  // Solo al volver (atrás, "Volver a los juegos" o recargar): entrando de nuevo se empieza desde arriba.
+  function volverAlLugar() {
+    var lugar = null, volvio = false;
+    try {
+      lugar = JSON.parse(sessionStorage.getItem(GUARDADO_PORTADA) || 'null');
+      volvio = sessionStorage.getItem(VOLVER) === '1';
+      sessionStorage.removeItem(VOLVER);
+    } catch (e) { return; }
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (!lugar || lugar.url !== direccionPortada() || !(volvio || (nav && /^(back_forward|reload)$/.test(nav.type)))) return;
+    while (mostrados < lugar.mostrados && mostrados < lista.length) pintar(false);
+    document.dispatchEvent(new CustomEvent('mpl:volvio'));      // la lista ya se vio: no vuelve a aparecer de a una
+    window.scrollTo(0, lugar.y || 0);
+  }
+  if (enPortada) window.addEventListener('pagehide', guardarLugar);
+  // El celular suele guardar la página entera al salir ("atrás" es instantáneo): lo agregado mientras tanto en la página
+  // de un juego se vuelve a leer, y las ofertas que vencieron se van.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !pedidoListo) return;
+    pedido = P.leer(almacen);
+    refrescarIds();
+    refrescarOfertas();
+    sincronizarPedido(false);
+  });
 
   // ---------- Género: botón en la línea del orden y hoja desde abajo con cuántos juegos hay de cada uno ----------
   var botonGenero = $('boton-genero'), hojaGeneros = $('hoja-generos');
@@ -417,6 +497,7 @@
   var espera;
   busqueda.addEventListener('input', function () {
     limpiar.hidden = !busqueda.value;
+    if (!enPortada) return;          // en las otras páginas, al tocar "Buscar" en el teclado va a la portada con lo escrito
     clearTimeout(espera);
     espera = setTimeout(function () {
       estado.texto = busqueda.value.trim();
@@ -432,6 +513,7 @@
 
   function elegirConsola(valor) {
     estado.consola = valor;
+    if (!enPortada) return;
     if (/^(populares|psplus)$/.test(valor)) estado.genero = '';      // Populares y PS Plus van sin género
     botonesConsola.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-consola') === valor)); });
     pintarAclaracion();
@@ -448,6 +530,12 @@
         contenido.scrollIntoView({ behavior: reducirMovimiento.matches ? 'auto' : 'smooth' });
       }
     });
+  });
+
+  var buscadorForma = busqueda.closest && busqueda.closest('form');
+  if (buscadorForma) buscadorForma.addEventListener('submit', function (e) {
+    if (enPortada || !busqueda.value.trim()) e.preventDefault();
+    if (enPortada) busqueda.blur();          // esconde el teclado: los resultados ya están abajo
   });
 
   // ---------- PS Plus ----------
@@ -472,8 +560,10 @@
     psPlus = consolas.length ? { precios: precios, textos: textos, consolas: consolas } : null;
     if (psPlus && MESES_PS.indexOf(String(textos.duracion_inicial)) >= 0) mesesPs = String(textos.duracion_inicial);
     consolaInicialPs('');
-    botonPsPlus.hidden = !psPlus;
-    botonPsPlus.parentNode.classList.toggle('con-psplus', !!psPlus);
+    if (botonPsPlus) {
+      botonPsPlus.hidden = !psPlus;
+      botonPsPlus.parentNode.classList.toggle('con-psplus', !!psPlus);
+    }
     if (!psPlus && estado.consola === 'psplus') elegirConsola(juegos.some(function (j) { return j.popular; }) ? 'populares' : '');
   }
 
@@ -582,101 +672,165 @@
   }
 
   grilla.addEventListener('click', function (e) {
-    var ficha = e.target.closest('[data-ficha]');
-    if (ficha) return abrirFicha(lista[+ficha.getAttribute('data-ficha')]);
     var boton = e.target.closest('[data-pedir]');
     if (boton) pedir(lista[+boton.getAttribute('data-pedir')]);
   });
 
-  // ---------- Ficha del juego ----------
-  // Sinopsis e "Incluye" salen de descripciones.json (textos propios; se baja una sola vez). Audio, peso y
-  // género vienen en catalog.json. Si un juego no tiene sinopsis, la ficha muestra igual lo que haya.
+  // ---------- Página de un juego (/juegos/…/) ----------
+  // La arma herramientas/armar.py con la descripción, las fotos y el precio del día, así se lee al instante y la ve
+  // Google. Acá, con catalog.json recién leído, se ponen al día el precio, la oferta y la demora, y se elige la consola.
 
-  var fichaHoja = $('ficha'), fichaCuerpo = $('ficha-cuerpo'), fichaJuego = null, descripciones = null;
+  // El juego de esta página en cada consola: {PS5: juego, PS4: juego}.
+  function consolasJuego() {
+    var clave = cuerpo.getAttribute('data-juego'), hay = {};
+    juegos.forEach(function (j) { if (!hay[j.consola] && window.MPLEnlaces.slug(j.nombre) === clave) hay[j.consola] = j; });
+    return hay;
+  }
+  var consolaJuego = '';
+  function consolaDelHash() { var m = /^#(ps[45])$/i.exec(location.hash); return m ? m[1].toUpperCase() : ''; }
 
-  function cargarDescripciones() {
-    if (!descripciones) {
-      descripciones = fetch('descripciones.json').then(function (r) { return r.ok ? r.json() : {}; })
-        .catch(function () { return {}; })
-        .then(function (crudo) {
-          var porEdicion = {};
-          Object.keys(crudo.juegos || {}).forEach(function (titulo) {
-            var d = crudo.juegos[titulo] || {}, ediciones = d.ediciones || {};
-            Object.keys(ediciones).forEach(function (nombre) {
-              // Cada edición es una lista ("incluye") o {"incluye": [...], "nota": "aclaración"}.
-              var e = ediciones[nombre] || [];
-              porEdicion[buscador.normalizar(nombre)] = {
-                sinopsis: d.sinopsis || '',
-                incluye: Array.isArray(e) ? e : (e.incluye || []),
-                nota: Array.isArray(e) ? '' : (e.nota || '')
-              };
-            });
-          });
-          return porEdicion;
-        });
+  function datosJuego(j) {
+    // "audio_oferta": el idioma es el de las cuentas de la oferta; vencida, no se sabe y no se muestra.
+    return [['Consola', j.consola + (esRetro(j) ? ' (versión de PS4)' : '')],
+            ['Audio', j.audio_oferta && !conOferta(j) ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]]
+      .filter(function (d) { return d[1]; })
+      .map(function (d) { return '<dt>' + d[0] + '</dt><dd>' + escapar(d[1]) + '</dd>'; }).join('');
+  }
+
+  function pintarJuego() {
+    var hay = consolasJuego(), nombres = Object.keys(hay).sort().reverse();       // PS5 primero
+    var compra = $('pj-compra'), selector = $('pj-consolas');
+    if (!nombres.length) {
+      // Hoy no se vende (o terminó la oferta por la que estaba): la página sigue, con la consulta por WhatsApp.
+      selector.hidden = true;
+      compra.innerHTML = '<p class="ficha-nota">Hoy no está en el catálogo. Puede que lo tengamos igual: preguntanos por WhatsApp.</p>' +
+        '<button class="boton-pedir" type="button" data-consultar-juego>' + ICONO_WA + 'Consultar</button>';
+      return;
     }
-    return descripciones;
+    consolaJuego = hay[consolaJuego] ? consolaJuego : hay[consolaDelHash()] ? consolaDelHash() : nombres[0];
+    var j = hay[consolaJuego];
+    selector.hidden = nombres.length < 2;
+    selector.innerHTML = nombres.map(function (c) {
+      return '<button type="button" data-pj-consola="' + c + '" aria-pressed="' + (c === consolaJuego) + '">' +
+        '<strong>' + c + '</strong><span>' + pesos(hay[c]._precio) + '</span></button>';
+    }).join('');
+    $('pj-etiquetas').innerHTML = '<span class="etiqueta consola">' + escapar(j.consola) + '</span>' +
+      (j._o ? etiquetaOferta(j._o) : '') +
+      etiquetasDe(j).map(function (e) { return '<span class="etiqueta">' + escapar(e) + '</span>'; }).join('');
+    var pre = preventaDe(j), foto = j.imagen_grande || j.imagen, tapa = $('pj-tapa');
+    if (foto && tapa.getAttribute('src') !== '/' + foto) tapa.src = '/' + foto;
+    $('pj-datos').innerHTML = datosJuego(j);
+    compra.innerHTML =
+      '<p class="precio' + (j._o ? ' en-oferta' : '') + '">' + cartelPrecio(j) + '</p>' +
+      (pre && pre.fecha ? '<p class="ficha-nota">' + escapar(fechaLarga(pre.fecha)) + '.</p>' : '') +
+      (esRetro(j) ? '<p class="ficha-nota">En PS5 se juega la versión de PS4.</p>' : '') +
+      (pideCasco(j) ? '<p class="ficha-nota">Para jugarlo necesitás un casco de realidad virtual de PlayStation (no viene incluido).</p>' : '') +
+      (tieneDemora(j) ? '<p class="ficha-nota">' + escapar(avisoDemora('juego')) + '</p>' : '') +
+      '<button class="boton-pedir" type="button" data-pedir-juego>' + ICONO_WA + 'Pedir</button>' +
+      botonAgregarJuego(j);
   }
 
-  // Fotos del juego: capturas.json lo escribe el bot (mpl-precios, capturas.py). Dice de dónde salen las fotos
-  // de cada juego (Steam, la PS Store o, para llenar huecos, archivos propios de img/f/) y se bajan recién al abrir
-  // la ficha. capturas.json se baja una sola vez.
-  var capturas = null;
-  var FOTOS_POPULAR = 5, FOTOS = 3;           // además de la carátula
-
-  function cargarCapturas() {
-    if (!capturas) {
-      capturas = fetch('capturas.json').then(function (r) { return r.ok ? r.json() : {}; })
-        .catch(function () { return {}; });
+  // Los precios de las listas (/ps5/, "También te puede gustar"…): cada uno dice de qué juego y consola es.
+  function pintarPrecios() {
+    var marcas = document.querySelectorAll('[data-precio]');
+    if (!marcas.length) return;
+    var precios = {};
+    juegos.forEach(function (j) {
+      var s = window.MPLEnlaces.slug(j.nombre);
+      precios[s + '|' + j.consola] = j._precio;
+      precios[s] = Math.min(precios[s] || Infinity, j._precio);
+    });
+    for (var i = 0; i < marcas.length; i++) {
+      var precio = precios[marcas[i].getAttribute('data-precio')], fila = marcas[i].closest('li');
+      if (precio) marcas[i].textContent = pesos(precio);
+      if (fila) fila.hidden = !precio;          // ya no está: no se ofrece
     }
-    return capturas;
   }
 
-  function fotosDe(datos, j) {
-    var c = (datos.juegos || {})[buscador.normalizar(j.nombre)], fotos = [];
-    if (!c) return fotos;
-    if (c.s && c.f) fotos = c.f.map(function (f) { return datos.steam + c.s + '/' + f; });
-    else if (c.p) fotos = c.p.map(function (p) { return datos.ps + p + '?w=640'; });
-    else if (c.a) fotos = c.a.slice();          // archivos propios: img/f/…webp
-    return fotos.slice(0, j.popular ? FOTOS_POPULAR : FOTOS);
+  function pintarPagina() {
+    if (pagina === 'juego') pintarJuego();
+    if (pagina === 'psplus') pintarPsPlus();
+    if (!enPortada) pintarPrecios();
   }
 
-  // La tira: la carátula primero y después las fotos; abajo, un punto por cada una. Tocar una la agranda (visor).
-  // Sin fotos no hay tira: la ficha muestra solo la carátula, arriba al lado del nombre.
-  function pintarFotos(fotos, j) {
-    var caja = $('ficha-fotos'), cabeza = fichaCuerpo.querySelector('.ficha-cabeza');
-    if (!fotos.length) { caja.hidden = true; return; }
-    var tapa = j.imagen_grande || j.imagen;
-    var lista = (tapa ? [{ url: tapa, tapa: true }] : []).concat(fotos.map(function (u) { return { url: u }; }));
-    caja.innerHTML =
-      '<div class="fotos-tira" tabindex="0" aria-label="Fotos de ' + escapar(j.nombre) + '. Tocá una para verla grande.">' +
-        lista.map(function (f, i) {
-          return '<img class="' + (f.tapa ? 'foto-tapa' : 'foto') + '" src="' + escapar(f.url) + '"' +
-            ' alt="' + (f.tapa ? 'Carátula de ' : 'Foto de ') + escapar(j.nombre) + '"' +
-            (f.tapa ? ' width="480" height="605"' : ' width="640" height="360"') +
-            ' decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '>';
-        }).join('') +
-      '</div>' +
-      '<button class="fotos-flecha anterior" type="button" aria-label="Foto anterior">' + ICONO_FLECHA + '</button>' +
-      '<button class="fotos-flecha siguiente" type="button" aria-label="Foto siguiente">' + ICONO_FLECHA + '</button>' +
-      '<div class="fotos-puntos" aria-hidden="true"></div>';
-    caja.hidden = false;
-    if (cabeza && tapa) cabeza.classList.add('con-fotos');     // la carátula ya está en la tira
+  if (pagina === 'juego') {
+    var nombreJuego = cuerpo.getAttribute('data-nombre') || '';
+    $('contenido').addEventListener('click', function (e) {
+      var opcion = e.target.closest('[data-pj-consola]');
+      if (opcion) {
+        consolaJuego = opcion.getAttribute('data-pj-consola');
+        try { history.replaceState(history.state, '', '#' + consolaJuego.toLowerCase()); } catch (x) { /* sin historial: igual cambia */ }
+        pintarJuego();
+        $('pj-consolas').querySelector('[data-pj-consola="' + consolaJuego + '"]').focus();
+        return;
+      }
+      if (e.target.closest('[data-pedir-juego]')) {
+        var j = consolasJuego()[consolaJuego];
+        if (j) pedir(j); else abrirHoja('Quiero pedir ' + nombreJuego + '. ¿Lo tienen?', nombreJuego);          // sin catálogo (sin señal)
+        return;
+      }
+      if (e.target.closest('[data-consultar-juego]')) return abrirHoja('Quiero consultar por ' + nombreJuego + '. ¿Lo tienen?', nombreJuego);
+      var flecha = e.target.closest('.fotos-flecha');
+      if (flecha) {
+        var tira = $('pj-fotos').querySelector('.fotos-tira');
+        irAFoto(tira, fotoActual(tira) + (flecha.classList.contains('anterior') ? -1 : 1), !reducirMovimiento.matches);
+      }
+      var foto = e.target.closest('.fotos-tira img');
+      if (foto) abrirVisor(Array.prototype.indexOf.call(foto.parentNode.children, foto));
+      if (e.target.closest('#pj-compartir')) compartir();
+    });
+    window.addEventListener('hashchange', function () {
+      if (consolaDelHash() && pedidoListo) { consolaJuego = consolaDelHash(); pintarJuego(); }
+    });
+    prepararFotos();
+  }
+
+  // "Volver a los juegos": si se vino de la portada, es el "atrás" de siempre; si no (de otro juego), a la portada como
+  // había quedado. Entrando directo desde un link, a la portada.
+  document.addEventListener('click', function (e) {
+    var volver = e.target.closest('[data-volver]');
+    if (!volver || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var desde = document.createElement('a');
+    desde.href = document.referrer || '';
+    if (document.referrer && desde.host === location.host && desde.pathname === '/' && history.length > 1) {
+      e.preventDefault();
+      return history.back();
+    }
+    try {
+      var lugar = JSON.parse(sessionStorage.getItem(GUARDADO_PORTADA) || 'null');
+      if (lugar && /^\/(\?|#|$)/.test(lugar.url)) {
+        sessionStorage.setItem(VOLVER, '1');
+        volver.href = lugar.url;
+      }
+    } catch (x) { /* sin almacenamiento: al principio de la portada */ }
+  });
+
+  // El menú de compartir del celular; si no hay, se copia el link.
+  function compartir() {
+    var url = location.origin + location.pathname, texto = $('pj-compartir-texto');
+    function decir(t) { texto.textContent = t; setTimeout(function () { texto.textContent = 'Compartir'; }, 1800); }
+    if (navigator.share) return navigator.share({ title: nombreJuego + ' · MPL Juegos Digitales', url: url }).catch(function () {});
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { decir('Link copiado'); }, function () { window.prompt('Copiá el link:', url); });
+    } else window.prompt('Copiá el link:', url);
+  }
+
+  // ----- Fotos: la tira ya viene en la página; una foto que no carga se saca sin dejar hueco -----
+  function prepararFotos() {
+    var caja = document.getElementById('pj-fotos');
+    if (!caja) return;
     var tira = caja.querySelector('.fotos-tira');
-    // Una foto que no carga se saca, sin dejar hueco. Si queda solo la carátula, no hay tira.
+    function sacar(img) {
+      if (!img.parentNode) return;
+      img.remove();
+      if (!tira.children.length) caja.hidden = true; else pintarPuntos(caja);
+    }
     tira.querySelectorAll('img').forEach(function (img) {
-      img.addEventListener('error', function () {
-        img.remove();
-        if (!tira.querySelector('.foto')) {
-          caja.hidden = true;
-          if (cabeza) cabeza.classList.remove('con-fotos');
-        } else {
-          pintarPuntos(caja);
-        }
-      });
+      if (img.complete && !img.naturalWidth && img.loading !== 'lazy') return sacar(img);
+      img.addEventListener('error', function () { sacar(img); });
     });
     tira.addEventListener('scroll', function () { marcarPunto(caja); }, { passive: true });
-    pintarPuntos(caja);
+    if (tira.children.length) pintarPuntos(caja);
   }
 
   // La foto que se ve: la que está más cerca del borde izquierdo de la tira.
@@ -712,9 +866,9 @@
   }
 
   // ---------- Visor: una foto a pantalla completa (se pasa con el dedo; la X, Esc o tocar afuera lo cierran) ----------
-  var visor = $('visor'), visorTira = visor.querySelector('.visor-tira');
+  var visor = $('visor'), visorTira = visor.querySelector('.visor-tira') || nada;
   function abrirVisor(desde) {
-    var imgs = $('ficha-fotos').querySelectorAll('.fotos-tira img');
+    var imgs = $('pj-fotos').querySelectorAll('.fotos-tira img');
     visorTira.innerHTML = Array.prototype.map.call(imgs, function (img) {
       return '<div class="visor-foto"><img src="' + escapar(img.getAttribute('src')) + '" alt="' + escapar(img.alt) + '" decoding="async"></div>';
     }).join('');
@@ -726,8 +880,8 @@
   function cerrarVisor() {
     if (!visor.open) return;
     if (visor.close) visor.close(); else visor.removeAttribute('open');
-    // La tira de la ficha queda en la misma foto que se estaba viendo.
-    var tira = $('ficha-fotos').querySelector('.fotos-tira');
+    // La tira de la página queda en la misma foto que se estaba viendo.
+    var tira = $('pj-fotos').querySelector('.fotos-tira');
     if (tira) irAFoto(tira, fotoActual(visorTira), false);
   }
   visorTira.addEventListener('scroll', function () { marcarPunto(visor); }, { passive: true });
@@ -735,93 +889,6 @@
     if (e.target.closest('.visor-cerrar') || !e.target.closest('img')) cerrarVisor();
   });
   visor.addEventListener('cancel', function (e) { e.preventDefault(); cerrarVisor(); });
-
-  function textoFicha(d) {
-    if (!d) return '';
-    var html = d.sinopsis ? '<p class="ficha-sinopsis">' + escapar(d.sinopsis) + '</p>' : '';
-    if (d.incluye && d.incluye.length) {
-      html += '<div class="ficha-incluye"><h3>Este juego incluye:</h3><ul>' +
-        d.incluye.map(function (x) { return '<li>' + escapar(x) + '</li>'; }).join('') + '</ul></div>';
-    }
-    if (d.nota) html += '<p class="ficha-nota">' + escapar(d.nota) + '</p>';
-    return html;
-  }
-
-  function abrirFicha(j) {
-    fichaJuego = j;
-    // "audio_oferta": el idioma es el de las cuentas de la oferta; vencida, no se sabe y no se muestra.
-    var datos = [['Audio', j.audio_oferta && !conOferta(j) ? '' : j.audio], ['Peso', j.peso], ['Género', (j.generos || []).join(', ')]].filter(function (d) { return d[1]; });
-    var etiquetas = '<span class="etiqueta consola">' + escapar(j.consola) + '</span>' +
-      (j._o ? etiquetaOferta(j._o) : '') +
-      etiquetasDe(j).map(function (e) { return '<span class="etiqueta">' + escapar(e) + '</span>'; }).join('');
-    fichaCuerpo.innerHTML =
-      '<div class="ficha-cabeza">' +
-        (j.imagen ? '<img class="ficha-tapa" src="' + escapar(j.imagen) + '" alt="" width="96" height="121">' : '<div class="ficha-tapa"></div>') +
-        '<div><div class="etiquetas">' + etiquetas + '</div><h2 id="ficha-nombre">' + escapar(j.nombre) + '</h2>' +
-          (j.ps5_es_ps4 ? '<p class="ficha-consolas">En PS5 se juega la versión de PS4.</p>' : '') + '</div>' +
-      '</div>' +
-      '<div class="ficha-fotos" id="ficha-fotos" hidden></div>' +
-      '<div id="ficha-texto"></div>' +
-      (datos.length ? '<dl class="ficha-datos">' + datos.map(function (d) {
-        return '<dt>' + d[0] + '</dt><dd>' + escapar(d[1]) + '</dd>';
-      }).join('') + '</dl>' : '') +
-      '<p class="precio' + (j._o ? ' en-oferta' : '') + '">' + cartelPrecio(j) + '</p>' +
-      (pideCasco(j) ? '<p class="ficha-nota">Para jugarlo necesitás un casco de realidad virtual de PlayStation (no viene incluido).</p>' : '') +
-      (tieneDemora(j) ? '<p class="ficha-nota">' + escapar(avisoDemora('juego')) + '</p>' : '') +
-      '<button class="boton-pedir" type="button" data-pedir-ficha>' + ICONO_WA + 'Pedir</button>' +
-      botonAgregarJuego(j);
-    fichaCuerpo.scrollTop = 0;
-    fichaHoja.style.transform = '';
-    if (typeof fichaHoja.showModal === 'function') fichaHoja.showModal(); else fichaHoja.setAttribute('open', '');
-    cargarDescripciones().then(function (mapa) {
-      if (fichaJuego === j) $('ficha-texto').innerHTML = textoFicha(mapa[buscador.normalizar(j.nombre)]);
-    });
-    cargarCapturas().then(function (datos) {
-      if (fichaJuego === j) pintarFotos(fotosDe(datos, j), j);
-    });
-  }
-
-  function cerrarFicha() {
-    fichaHoja.style.transform = '';
-    if (fichaHoja.open) fichaHoja.close();
-  }
-
-  fichaHoja.addEventListener('click', function (e) {
-    if (e.target === fichaHoja || e.target.closest('.ficha-cerrar')) return cerrarFicha();   // afuera o la X
-    if (e.target.closest('[data-pedir-ficha]')) { var j = fichaJuego; cerrarFicha(); pedir(j); }
-    var flecha = e.target.closest('.fotos-flecha');
-    if (flecha) {
-      var tira = $('ficha-fotos').querySelector('.fotos-tira');
-      irAFoto(tira, fotoActual(tira) + (flecha.classList.contains('anterior') ? -1 : 1), !reducirMovimiento.matches);
-    }
-    var foto = e.target.closest('.fotos-tira img');
-    if (foto) abrirVisor(Array.prototype.indexOf.call(foto.parentNode.children, foto));
-  });
-
-  // Deslizar hacia abajo la cierra (solo con el contenido arriba de todo, para no pelear con el scroll).
-  // En las fotos no: ahí el dedo pasa de una foto a otra.
-  var arrastre = null;
-  fichaHoja.addEventListener('touchstart', function (e) {
-    if (e.target.closest('.ficha-fotos')) return;
-    if (fichaCuerpo.scrollTop > 0 && fichaCuerpo.contains(e.target)) return;
-    arrastre = { y: e.touches[0].clientY, dy: 0 };
-    fichaHoja.classList.add('arrastrando');
-  }, { passive: true });
-  fichaHoja.addEventListener('touchmove', function (e) {
-    if (!arrastre) return;
-    arrastre.dy = Math.max(0, e.touches[0].clientY - arrastre.y);
-    fichaHoja.style.transform = arrastre.dy ? 'translateY(' + arrastre.dy + 'px)' : '';
-  }, { passive: true });
-  fichaHoja.addEventListener('touchend', function () {
-    if (!arrastre) return;
-    fichaHoja.classList.remove('arrastrando');
-    var lejos = arrastre.dy > 90;
-    arrastre = null;
-    if (lejos) return cerrarFicha();
-    fichaHoja.style.transition = 'transform .2s ease-out';
-    fichaHoja.style.transform = '';
-    setTimeout(function () { fichaHoja.style.transition = ''; }, 220);
-  });
 
   // ---------- Destacado de la portada (destacado.json + precios del catálogo) ----------
 
@@ -864,6 +931,7 @@
   var destacado = $('destacado'), edicionesDestacado = [], destacadoCfg;
 
   function pintarDestacado(cfg) {
+    if (!enPortada) return;
     destacadoCfg = cfg;
     destacado.classList.remove('cargando');
     var n = buscador.normalizar;
@@ -876,17 +944,19 @@
     var primera = edicionesDestacado[0].juego;
     var enPreventa = edicionesDestacado.filter(function (e) { return e.preventa; })[0];
     var tapa = primera.imagen_grande || primera.imagen;
+    var ruta = escapar(window.MPLEnlaces.ruta(primera.nombre, primera.consola));
     // "texto" suele invitar a reservar: ya disponible, se lee "texto_disponible" (si no está, el mismo "texto").
     var bajada = enPreventa ? cfg.texto : (cfg.texto_disponible || cfg.texto);
     destacado.innerHTML =
       '<div class="destacado-cabeza">' +
-        (tapa ? '<img class="destacado-tapa" src="' + escapar(tapa) + '" alt="Tapa de ' + escapar(cfg.titulo || primera.nombre) + '" width="480" height="605" fetchpriority="high">' : '') +
+        (tapa ? '<a class="destacado-enlace" href="' + ruta + '"><img class="destacado-tapa" src="/' + escapar(tapa) + '" alt="Tapa de ' + escapar(cfg.titulo || primera.nombre) + '" width="480" height="605" fetchpriority="high"></a>' : '') +
         '<div class="destacado-texto">' +
           '<span class="estado">' + (enPreventa ? 'Preventa' : 'Ya disponible') + '</span>' +
-          '<h2 id="destacado-titulo">' + escapar(cfg.titulo || primera.nombre) + '</h2>' +
+          '<h2 id="destacado-titulo"><a href="' + ruta + '">' + escapar(cfg.titulo || primera.nombre) + '</a></h2>' +
           (enPreventa && enPreventa.preventa.fecha ? '<p class="fecha">' + escapar(fechaLarga(enPreventa.preventa.fecha)) + '</p>' : '') +
           (bajada ? '<p class="bajada">' + escapar(bajada) + '</p>' : '') +
           '<div class="consola-destacado"><span class="etiqueta consola">' + escapar(primera.consola) + '</span></div>' +
+          '<a class="ver-detalles" href="' + ruta + '">Ver detalles' + ICONO_FLECHA + '</a>' +
         '</div>' +
       '</div>' +
       '<div class="ediciones' + (edicionesDestacado.length === 1 ? ' una' : '') + '">' +
@@ -1130,8 +1200,10 @@
     if (!b) return;
     var clave = b.getAttribute('data-agregar'), ps5 = b.getAttribute('data-agregar-ps5');
     if (ps5) return elegirConsolaPedido(clave, ps5, b.getAttribute('data-nombre'));
-    var desdeLaHoja = hojaConsola.contains(b);
+    var desdeLaHoja = hojaConsola.contains(b), estaba = !!idsPedido[clave];
     alternarPedido(clave);
+    // La tapa que vuela hasta "Tu pedido" (js/movimiento.js)
+    if (!estaba && idsPedido[clave]) document.dispatchEvent(new CustomEvent('mpl:agregado', { detail: { boton: b } }));
     if (desdeLaHoja) ocultar(hojaConsola);
   });
 
@@ -1179,7 +1251,6 @@
 
   // Al abrir la lista se vuelve a leer catalog.json: precios, ofertas y Ref. al día. Lo que cambió se avisa ahí.
   function abrirPedido(porTope) {
-    cerrarFicha();
     ocultar(hojaConsola);
     avisoTope = porTope === true;
     errorRelectura = false;
@@ -1244,16 +1315,17 @@
   function recargarCatalogo() {
     if (recarga) return recarga;
     var soltar = function () { recarga = null; };
-    recarga = fetch('catalog.json', { cache: 'no-cache' })
+    recarga = fetch('/catalog.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw r; return r.json(); })
       .then(function (datos) {
         if (!datos || !Array.isArray(datos.juegos) || !datos.juegos.length) throw new Error('catálogo vacío');
-        if ((datos.actualizado || null) === catalogoActualizado) { refrescarOfertas(); return; }
+        if ((datos.actualizado || null) === catalogoActualizado) { refrescarOfertas(); pintarPagina(); return; }
         aplicarCatalogo(datos);
         var meses = mesesPs, consola = consolaPs;
         prepararPsPlus(datos.ps_plus, psPlusTextos);
         if (psPlus) { mesesPs = meses; if (psPlus.consolas.indexOf(consola) >= 0) consolaPs = consola; }
         pintarDestacado(destacadoCfg);
+        pintarPagina();
         var veia = mostrados;
         pintar(true);
         while (mostrados < veia && mostrados < lista.length) pintar(false);
@@ -1319,21 +1391,26 @@
     grilla.innerHTML = html;
   }
 
-  esqueleto();
+  if (enPortada) esqueleto();
+  // Los datos del buscador y del destacado hacen falta solo en la portada.
+  function soloPortada(archivo, defecto, opciones) {
+    if (!enPortada) return Promise.resolve(defecto);
+    return fetch(archivo, opciones).then(function (r) { return r.ok ? r.json() : defecto; }).catch(function () { return defecto; });
+  }
   Promise.all([
-    fetch('catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }),
-    fetch('sinonimos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-    fetch('sagas.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-    fetch('destacado.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch('psplus.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch('generos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-    fetch('promos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch('/catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }),
+    soloPortada('/sinonimos.json', {}),
+    soloPortada('/sagas.json', {}),
+    soloPortada('/destacado.json', null, { cache: 'no-cache' }),
+    fetch('/psplus.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    soloPortada('/generos.json', {}),
+    fetch('/promos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (datos) {
     sinonimos = datos[1]; sagas = datos[2]; generos = datos[5] || {}; promos = datos[6] || {};
     aplicarCatalogo(datos[0]);
     avisarCatalogo(datos[0]);
     // Sin populares en el catálogo (el bot todavía no los armó) el botón no se muestra y se abre en Todos.
-    if (!juegos.some(function (j) { return j.popular; })) {
+    if (enPortada && !juegos.some(function (j) { return j.popular; })) {
       document.querySelector('[data-consola="populares"]').hidden = true;
       document.querySelector('.consolas').classList.add('sin-populares');
       estado.consola = '';
@@ -1347,24 +1424,35 @@
     refrescarIds();
     sincronizarPedido(false);
     // Un link a la página con #ps-plus (por ejemplo, desde Instagram) abre directo los planes.
+    if (!enPortada) return pintarPagina();
     if (psPlus && location.hash === '#ps-plus') { consolaInicialPs(estado.consola); elegirConsola('psplus'); }
+    else leerDireccion();
+    portadaLista = true;
     pintar(true);
+    volverAlLugar();
+    irAlAncla();
     window.addEventListener('hashchange', function () {
       if (psPlus && location.hash === '#ps-plus' && estado.consola !== 'psplus') {
         consolaInicialPs(estado.consola); elegirConsola('psplus'); pintar(true);
       }
     });
-    // Las descripciones se bajan cuando el celular está libre, así la primera ficha abre con el texto.
-    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(cargarDescripciones);
-    // La lista de fotos también (solo la lista: las fotos se bajan al abrir la ficha).
-    (window.requestIdleCallback || function (f) { setTimeout(f, 3000); })(cargarCapturas);
-  }).catch(function () {
+  }).catch(function (error) {
+    if (window.console) console.error(error);
+    if (!enPortada) return avisarCatalogo({});          // la página ya trae todo escrito
     destacado.hidden = true;
     grilla.innerHTML = '';
     conteo.textContent = '';
     errorCaja.hidden = false;
     avisarCatalogo({});
   });
+
+  // Desde otra página, el menú ☰ llega con "/#preguntas" o "/#resenas": esas secciones se arman recién con el catálogo.
+  var anclaInicial = location.hash;          // se lee antes de anotar la dirección, que la borra
+  function irAlAncla() {
+    if (!/^#(preguntas|resenas)$/.test(anclaInicial)) return;
+    var seccion = document.getElementById(anclaInicial.slice(1));
+    setTimeout(function () { if (seccion && !seccion.hidden) seccion.scrollIntoView({ block: 'start' }); }, 350);
+  }
 
   // Preguntas frecuentes y pie (js/preguntas.js) esperan el catálogo para los horarios y la demora de entrega.
   var catalogoAvisado = false;
