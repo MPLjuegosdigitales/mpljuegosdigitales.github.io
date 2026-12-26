@@ -17,7 +17,7 @@
   var pista = document.getElementById('banner-pista');
   var puntos = document.getElementById('banner-puntos');
   var reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var CARPETA = 'img/banner/';
+  var CARPETA = '/img/banner/';
 
   var config = null;
   var actuales = [], indice = 0, reloj = null, relojVence = null;
@@ -217,7 +217,7 @@
     if (link) link.focus({ preventScroll: true });
   });
 
-  fetch('banner.json', { cache: 'no-cache' })
+  fetch('/banner.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw r; return r.json(); })
     .then(function (c) { config = c; pintar(); })
     .catch(function () { raiz.hidden = true; });

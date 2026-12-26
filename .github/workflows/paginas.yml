@@ -1,0 +1,57 @@
+name: Armar las páginas de los juegos
+
+# Cada vez que el bot sube el catálogo (o cambia un texto) y una vez por día, vuelve a armar /juegos/, /ps5/, /ps4/,
+# /ps-plus/ y el mapa del sitio (herramientas/armar.py). Si nada cambió, no sube nada.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.json"
+      - index.html
+      - herramientas/armar.py
+      - .github/workflows/paginas.yml
+  schedule:
+    - cron: "20 3 * * *"      # 00:20 de Argentina: ofertas que vencieron a la medianoche y preventas que ya salieron
+  workflow_dispatch:          # botón "Run workflow" para armarlas al instante
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar Pillow (arma la imagen que sale al compartir cada juego)
+        run: python3 -m pip install --quiet "pillow>=11.3"
+
+      - name: Armar las páginas
+        run: python3 herramientas/armar.py
+
+      - name: Publicar si algo cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add juegos ps4 ps5 ps-plus img/v sitemap.xml 404.html herramientas/conocidos.json
+          if git diff --cached --quiet; then
+            echo "Las páginas ya estaban al día."
+            exit 0
+          fi
+          git config user.name "mpl-paginas"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Páginas de los juegos al día"
+          # El bot puede haber subido el catálogo mientras tanto: se suma lo suyo y se vuelve a intentar.
+          git push || (git pull --rebase origin main && git push)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true

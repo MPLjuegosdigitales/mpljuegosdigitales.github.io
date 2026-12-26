@@ -132,7 +132,7 @@
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!seccion.hidden) medir(); });
 
-  fetch('resenas.json', { cache: 'no-cache' })
+  fetch('/resenas.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .catch(function () { return []; })
     .then(function (datos) {

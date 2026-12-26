@@ -20,12 +20,14 @@
     else if (angosta.addListener) angosta.addListener(textoBuscador);
   }
 
+  var portada = !document.body.getAttribute('data-pagina');
   function visible(el) { return !!el && !el.hidden; }
 
   boton.addEventListener('click', function () {
-    // Solo las secciones que hoy existen: sin precios de PS Plus, sin preguntas o sin reseñas, no se ofrecen.
-    menu.querySelector('[data-ir="psplus"]').hidden = !visible(document.querySelector('[data-consola="psplus"]'));
-    menu.querySelector('[data-ir="preguntas"]').hidden = !visible(document.getElementById('preguntas'));
+    // Solo las secciones que hoy existen: sin precios de PS Plus, sin preguntas o sin reseñas, no se ofrecen. En las
+    // otras páginas (la de un juego, las listas) PS Plus y Preguntas llevan a la suya; las reseñas están en la portada.
+    if (portada) menu.querySelector('[data-ir="psplus"]').hidden = !visible(document.querySelector('[data-consola="psplus"]'));
+    if (portada) menu.querySelector('[data-ir="preguntas"]').hidden = !visible(document.getElementById('preguntas'));
     menu.querySelector('[data-ir="resenas"]').hidden = !visible(document.getElementById('resenas'));
     if (typeof menu.showModal === 'function') menu.showModal(); else menu.setAttribute('open', '');
   });
@@ -39,6 +41,9 @@
     var ir = item.getAttribute('data-ir');
     cerrar();
     if (ir === 'pedido') document.dispatchEvent(new CustomEvent('mpl:pedido'));      // la lista la abre js/tienda.js
+    else if (ir === 'juegos') location.href = '/juegos/';
+    else if (ir === 'psplus' && !portada) location.href = '/ps-plus/';
+    else if (ir === 'preguntas' && !portada) location.href = '/#preguntas';
     else if (ir === 'psplus') document.querySelector('[data-consola="psplus"]').click();
     else if (ir === 'resenas') document.getElementById('resenas').scrollIntoView({ block: 'start' });
     else if (ir === 'preguntas') document.getElementById('preguntas').scrollIntoView({ block: 'start' });
