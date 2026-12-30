@@ -112,6 +112,7 @@
  "dark-souls-3": {"nombre": "Dark Souls 3", "consolas": ["PS5", "PS4"], "imagen": "img/j/c796b8554790ed1e.webp", "generos": ["Acción", "Rol (RPG)"]},
  "dark-souls-ii-scholar-of-the-first-sin": {"nombre": "DARK SOULS II: Scholar of the First Sin", "consolas": ["PS5", "PS4"], "imagen": "img/j/15cce849c813408d.webp", "generos": ["Acción", "Aventura"]},
  "dark-souls-remastered": {"nombre": "Dark Souls Remastered", "consolas": ["PS5", "PS4"], "imagen": "img/j/8abd787cc6fff6db.webp", "generos": ["Acción", "Rol (RPG)"]},
+ "darwins-paradox": {"nombre": "Darwin's Paradox!", "consolas": ["PS5"], "imagen": "img/j/54607cd93d6532ca.webp", "generos": ["Aventura", "Plataformas"]},
  "days-gone": {"nombre": "Days Gone", "consolas": ["PS4"], "imagen": "img/j/663f521efe8da129.webp", "generos": ["Acción"]},
  "days-gone-remasterizado": {"nombre": "Days Gone Remasterizado", "consolas": ["PS5"], "imagen": "img/j/11cc122c61e90063.webp", "generos": ["Acción"]},
  "dayz": {"nombre": "DayZ", "consolas": ["PS5", "PS4"], "imagen": "img/j/4aedab2f902e009c.webp", "generos": ["Acción"]},
